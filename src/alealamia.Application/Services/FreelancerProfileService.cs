@@ -351,6 +351,55 @@ namespace alealamia.Application.Services
             return Success();
         }
 
+        private static readonly TimeSpan SkillTestCooldown = TimeSpan.FromHours(24);
+
+        public async Task<SkillTestDto?> GetSkillTestAsync(string userId)
+        {
+            var profile = await _unitOfWork.FreelancerProfiles.GetByUserIdAsync(userId);
+            if (profile == null) return null;
+
+            DateTime? next = null;
+            if (profile.SkillTestAt.HasValue && profile.SkillTestScore.HasValue && profile.SkillTestScore < SkillTestBank.PassMark)
+            {
+                var when = profile.SkillTestAt.Value + SkillTestCooldown;
+                if (when > DateTime.UtcNow) next = when;
+            }
+
+            return new SkillTestDto
+            {
+                PassMark = SkillTestBank.PassMark,
+                LastScore = profile.SkillTestScore,
+                LastTakenAt = profile.SkillTestAt,
+                NextAttemptAt = next,
+                Questions = SkillTestBank.Items.Select(i => new SkillTestQuestionDto { Id = i.Id, Text = i.Text, Options = i.Options.ToList() }).ToList()
+            };
+        }
+
+        public async Task<(SkillTestResultDto? Result, string? Error)> SubmitSkillTestAsync(string userId, SubmitSkillTestDto dto)
+        {
+            var profile = await _unitOfWork.FreelancerProfiles.GetByUserIdAsync(userId);
+            if (profile == null) return (null, "Freelancer profile does not exist.");
+
+            if (profile.SkillTestAt.HasValue && profile.SkillTestScore.HasValue && profile.SkillTestScore < SkillTestBank.PassMark
+                && profile.SkillTestAt.Value + SkillTestCooldown > DateTime.UtcNow)
+                return (null, "You can try the check again 24 hours after your last attempt.");
+
+            if (dto.Answers == null || dto.Answers.Count != SkillTestBank.Items.Count)
+                return (null, "Please answer every question.");
+
+            var correct = 0;
+            for (var i = 0; i < SkillTestBank.Items.Count; i++)
+                if (dto.Answers[i] == SkillTestBank.Items[i].Correct) correct++;
+
+            var score = (int)Math.Round(100.0 * correct / SkillTestBank.Items.Count);
+            profile.SkillTestScore = score;
+            profile.SkillTestAt = DateTime.UtcNow;
+            _unitOfWork.FreelancerProfiles.Update(profile);
+            await _unitOfWork.CompleteAsync();
+
+            return (new SkillTestResultDto { Score = score, Correct = correct, Total = SkillTestBank.Items.Count, Passed = score >= SkillTestBank.PassMark }, null);
+        }
+
         public async Task<FreelancerStatusDto?> GetFreelancerStatusAsync(
             string userId)
         {

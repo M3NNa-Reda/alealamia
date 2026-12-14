@@ -20,6 +20,7 @@ const MyTasks = lazy(() => import("./pages/freelancer/Tasks"));
 const TaskView = lazy(() => import("./pages/freelancer/TaskView"));
 const Earnings = lazy(() => import("./pages/freelancer/Earnings"));
 const FreelancerProfile = lazy(() => import("./pages/freelancer/Profile"));
+const SkillTestPage = lazy(() => import("./pages/freelancer/SkillTest"));
 const FreelancerPortfolio = lazy(() => import("./pages/freelancer/Portfolio"));
 const AdminTracks = lazy(() => import("./pages/admin/Tracks"));
 const AdminHome = lazy(() => import("./pages/admin/Overview"));
@@ -81,6 +82,7 @@ export default function App() {
             <Route path="freelancer/tasks/:id" element={<Guard role="Freelancer"><TaskView /></Guard>} />
             <Route path="freelancer/earnings" element={<Guard role="Freelancer"><Earnings /></Guard>} />
             <Route path="freelancer/profile" element={<Guard role="Freelancer"><FreelancerProfile /></Guard>} />
+            <Route path="freelancer/skills-test" element={<Guard role="Freelancer"><SkillTestPage /></Guard>} />
             <Route path="freelancer/portfolio" element={<Guard role="Freelancer"><FreelancerPortfolio /></Guard>} />
             <Route path="admin/tracks" element={<Guard role="Admin"><AdminTracks /></Guard>} />
             <Route path="admin" element={<Guard role="Admin"><AdminHome /></Guard>} />

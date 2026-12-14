@@ -2,6 +2,7 @@ import { useState } from "react";
 import { api } from "../../api/client";
 import type { FreelancerDetails, PendingFreelancer } from "../../api/types";
 import { Async, Empty, ErrorBox, Modal, PageHead, useAction, useAsync } from "../../ui/Components";
+import { safeHttpUrl } from "../../api/safe";
 import { fmtDate } from "../../ui/format";
 import { IUsers } from "../../ui/Icons";
 import { useToast } from "../../ui/toast";
@@ -29,6 +30,8 @@ function Detail({ id, onClose, onDone }: { id: number; onClose: () => void; onDo
       <Async state={d}>{(f) => (
         <div className="stack"><div><h3 className="break">{f.firstName ? `${f.firstName} ${f.lastName}` : f.fullName}</h3><span className="muted small break">{f.email}</span></div>
           <div><strong className="break">{f.title}</strong> · {f.trackName}</div><p className="break" style={{ whiteSpace: "pre-wrap" }}>{f.about}</p>
+          <div className="row"><span className={`badge ${f.skillTestScore == null ? "" : f.skillTestScore >= 60 ? "ok" : "warn"}`}>{f.skillTestScore == null ? tr("Skills check: not taken") : `${tr("Skills check")}: ${f.skillTestScore}%`}</span></div>
+          <div className="stack sm"><strong>{tr("Portfolio")} ({f.portfolio?.length ?? 0})</strong>{(f.portfolio ?? []).length === 0 ? <span className="muted small">{tr("No portfolio items yet")}</span> : (f.portfolio ?? []).map((it, i) => { const u = safeHttpUrl(it.projectUrl); return <div key={i} className="card" style={{ padding: ".6rem .8rem" }}><div className="row between"><strong className="break">{it.title}</strong><span className="badge">{it.isPublished ? tr("Published") : tr("Draft")}</span></div><p className="muted small break" style={{ margin: ".25rem 0 0" }}>{it.description}</p>{u && <a className="small break" href={u} target="_blank" rel="noopener noreferrer">{u}</a>}</div>; })}</div>
           <div className="row">{f.skills.map((s) => <span key={s.skillId} className="badge">{s.skillName}</span>)}</div>
           <ErrorBox error={a.error} /><div className="row"><button className="btn gold" disabled={a.busy} onClick={() => act("approve")}>{tr("Approve")}</button><button className="btn danger" disabled={a.busy} onClick={() => act("reject")}>{tr("Reject")}</button></div></div>)}</Async>
     </Modal>

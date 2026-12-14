@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import { api, ApiError } from "../../api/client";
 import type { FreelancerDetails, FreelancerStatus, Skill, Track } from "../../api/types";
 import { ApprovalStatus } from "../../api/types";
@@ -26,8 +27,8 @@ function SkillPicker({ trackId, value, onChange }: { trackId: number | null; val
 function Setup({ onDone }: { onDone: () => void }) {
   const tracks = useAsync(() => api.get<Track[]>("/api/Track/active"));
   const [trackId, setTrackId] = useState<number | null>(null); const [title, setTitle] = useState(""); const [about, setAbout] = useState(""); const [skills, setSkills] = useState<number[]>([]);
-  const a = useAction(); const toast = useToast();
-  const submit = (e: FormEvent) => { e.preventDefault(); a.run(async () => { await api.post("/api/FreelancerProfile", { trackId, title: title.trim(), about: about.trim(), skillIds: skills }); toast("Profile sent for approval."); onDone(); }); };
+  const a = useAction(); const toast = useToast(); const nav = useNavigate();
+  const submit = (e: FormEvent) => { e.preventDefault(); a.run(async () => { await api.post("/api/FreelancerProfile", { trackId, title: title.trim(), about: about.trim(), skillIds: skills }); toast("Profile saved. Next: the basic skills check."); onDone(); nav("/app/freelancer"); }); };
   return (
     <form className="card stack" onSubmit={submit} style={{ maxWidth: 760 }}>
       <h2>{tr("Complete your profile")}</h2>

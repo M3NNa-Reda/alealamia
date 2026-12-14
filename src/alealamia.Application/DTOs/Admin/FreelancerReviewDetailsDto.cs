@@ -1,4 +1,4 @@
-﻿namespace alealamia.Application.DTOs.Admin
+namespace alealamia.Application.DTOs.Admin
 {
     public class FreelancerReviewDetailsDto
     {
@@ -11,5 +11,15 @@
         public string TrackName { get; set; } = string.Empty;
         public List<FreelancerReviewSkillDto> Skills { get; set; } = new();
         public DateTime CreatedAt { get; set; }
+        public int? SkillTestScore { get; set; }
+        public List<FreelancerReviewPortfolioDto> Portfolio { get; set; } = new();
+    }
+
+    public class FreelancerReviewPortfolioDto
+    {
+        public string Title { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public string? ProjectUrl { get; set; }
+        public bool IsPublished { get; set; }
     }
 }
