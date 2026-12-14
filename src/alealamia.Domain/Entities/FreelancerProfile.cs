@@ -1,4 +1,4 @@
-﻿using alealamia.Domain.Enums;
+using alealamia.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -19,6 +19,9 @@ namespace alealamia.Domain.Entities
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
         public DateTime? LastTrackChangeAt { get; set; }
+        /// <summary>Percent correct (0-100) in the last basic skills check; null until taken.</summary>
+        public int? SkillTestScore { get; set; }
+        public DateTime? SkillTestAt { get; set; }
         public Track Track { get; set; } = null!;
         public ICollection<FreelancerBlock> FreelancerBlocks { get; set; } = new List<FreelancerBlock>();
         public ICollection<FreelancerSkill> FreelancerSkills { get; set; } = new List<FreelancerSkill>();

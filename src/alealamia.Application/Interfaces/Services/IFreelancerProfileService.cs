@@ -11,6 +11,8 @@ namespace alealamia.Application.Interfaces.Services
         Task<FreelancerStatusDto?> GetFreelancerStatusAsync(string userId);
         Task<ResultDto> ChangeTrackAsync(string userId, ChangeFreelancerTrackDto dto);
         Task<ResultDto> SetAvailabilityAsync(string userId, SetAvailabilityDto dto);
+        Task<SkillTestDto?> GetSkillTestAsync(string userId);
+        Task<(SkillTestResultDto? Result, string? Error)> SubmitSkillTestAsync(string userId, SubmitSkillTestDto dto);
 
     }
 }

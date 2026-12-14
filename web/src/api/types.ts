@@ -47,7 +47,10 @@ export interface LedgerEntry { id: number; taskId: number | null; entryType: num
 
 export interface Track { id: number; name: string; description: string | null; isActive: boolean }
 export interface Skill { id: number; name: string; description: string | null; isActive: boolean }
-export interface FreelancerDetails { id: number; firstName: string; lastName: string; email: string; title: string; about: string; trackId: number; trackName: string; skills: { skillId: number; skillName: string; proficiencyLevel: number }[] }
+export interface FreelancerDetails { id: number; firstName: string; lastName: string; email: string; title: string; about: string; trackId: number; trackName: string; skills: { skillId: number; skillName: string; proficiencyLevel: number }[]; skillTestScore?: number | null; portfolio?: ReviewPortfolioItem[] }
+export interface SkillTest { passMark: number; lastScore: number | null; lastTakenAt: string | null; nextAttemptAt: string | null; questions: { id: number; text: string; options: string[] }[] }
+export interface SkillTestResult { score: number; correct: number; total: number; passed: boolean }
+export interface ReviewPortfolioItem { title: string; description: string; projectUrl: string | null; isPublished: boolean }
 export interface FreelancerStatus { approvalStatus: number; isAvailable: boolean }
 export interface PendingFreelancer { id: number; fullName: string; email: string; title: string; trackName: string; createdAt: string }
 export interface ClientProfile { id: number; businessName: string | null; businessType: string | null; websiteUrl: string | null }

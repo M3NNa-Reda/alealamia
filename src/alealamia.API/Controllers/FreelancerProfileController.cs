@@ -121,6 +121,22 @@ namespace alealamia.API.Controllers
             });
         }
 
+        [HttpGet("skill-test")]
+        public async Task<IActionResult> GetSkillTest()
+        {
+            var test = await _freelancerProfileService.GetSkillTestAsync(User.GetUserId());
+            if (test == null) return NotFound(new { Message = "Freelancer profile does not exist." });
+            return Ok(test);
+        }
+
+        [HttpPost("skill-test")]
+        public async Task<IActionResult> SubmitSkillTest([FromBody] SubmitSkillTestDto dto)
+        {
+            var (result, error) = await _freelancerProfileService.SubmitSkillTestAsync(User.GetUserId(), dto);
+            if (result == null) return BadRequest(new { Message = error });
+            return Ok(result);
+        }
+
         [HttpGet("status")]
         public async Task<IActionResult> GetStatus()
         {
