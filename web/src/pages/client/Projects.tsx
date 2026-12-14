@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { api, ApiError } from "../../api/client";
-import type { ClientProfile, Project } from "../../api/types";
-import { Async, Badge, Empty, ErrorBox, Field, PageHead, useAction, useAsync } from "../../ui/Components";
+import { ProjectStatus, type ClientProfile, type Project } from "../../api/types";
+import { Async, Badge, Stat, Empty, ErrorBox, Field, PageHead, useAction, useAsync } from "../../ui/Components";
 import { fmtDate, fmtMoney, projectStatus } from "../../ui/format";
 import { IFolder, IPlus } from "../../ui/Icons";
 import { tr } from "../../i18n";
@@ -30,6 +30,19 @@ function ProfileSetup({ onDone }: { onDone: () => void }) {
   );
 }
 
+function Summary({ list }: { list: Project[] }) {
+  const active = list.filter((p) => p.status === ProjectStatus.InProgress).length;
+  const waiting = list.filter((p) => p.status === ProjectStatus.Pending).length;
+  const due = list.reduce((n, p) => n + Math.max(0, (p.finalPrice ?? 0) - (p.paidAmount ?? 0)), 0);
+  return (
+    <div className="grid kpis">
+      <Stat label={tr("In progress")} value={active} icon={<IFolder />} />
+      <Stat label={tr("Waiting for our review")} value={waiting} icon={<IFolder />} />
+      <Stat label={tr("Still to pay")} value={fmtMoney(due)} icon={<IFolder />} />
+    </div>
+  );
+}
+
 export default function Projects() {
   const [sp] = useSearchParams();
   const pending = sp.get("solution");
@@ -47,13 +60,13 @@ export default function Projects() {
       <PageHead title={tr("My projects")} sub={tr("Track every request from review to delivery.")} actions={<Link className="btn gold" to="/app/client/new"><IPlus size={18} /> {tr("New project")}</Link>} />
       <Async state={projects}>{(list) => list.length === 0
         ? <div className="card"><Empty title={tr("No projects yet")} icon={<IFolder />}><p>Describe what your business needs and we will take it from there.</p><Link className="btn gold" to="/app/client/new">Start your first project</Link></Empty></div>
-        : <div className="card"><div className="table-wrap"><table className="table stackable"><thead><tr><th>{tr("Project")}</th><th>{tr("Status")}</th><th className="num">{tr("Price")}</th><th>{tr("Created")}</th></tr></thead><tbody>
+        : <div className="stack lg"><Summary list={list} /><div className="card"><div className="table-wrap"><table className="table stackable"><thead><tr><th>{tr("Project")}</th><th>{tr("Status")}</th><th className="num">{tr("Price")}</th><th>{tr("Created")}</th></tr></thead><tbody>
             {list.map((p) => <tr key={p.id}>
               <td data-label={tr("Project")}><Link to={`/app/client/projects/${p.id}`}><strong className="break">{p.title}</strong></Link></td>
               <td data-label={tr("Status")}><Badge label={projectStatus(p.status)} /></td>
               <td data-label={tr("Price")} className="num">{fmtMoney(p.finalPrice, p.currency)}</td>
               <td data-label={tr("Created")}>{fmtDate(p.createdAt)}</td></tr>)}
-          </tbody></table></div></div>}
+          </tbody></table></div></div></div>}
       </Async>
     </>
   );
