@@ -15,7 +15,7 @@ export default function Reviews() {
   const [open, setOpen] = useState<Submission | null>(null);
   return (
     <>
-      <PageHead title={tr("Delivery reviews")} sub={tr("Approve, ask for a revision, or reject. Approval records the freelancer's reward once.")} />
+      <PageHead title={tr("Freelancer deliveries")} sub={tr("Approve, ask for a revision, or reject. Approval records the freelancer's reward once.")} />
       <div className="tabs" style={{ marginBottom: "1rem" }}><button className="tab" aria-pressed={only} onClick={() => setOnly(true)}>{tr("Awaiting review")}</button><button className="tab" aria-pressed={!only} onClick={() => setOnly(false)}>{tr("All")}</button></div>
       <Async state={l}>{(all) => { const list = only ? all.filter((x) => x.status === SubmissionStatus.Submitted) : all; return list.length === 0 ? <div className="card muted">{tr("Nothing here.")}</div> :
         <div className="card"><div className="table-wrap"><table className="table stackable"><thead><tr><th>#</th><th>{tr("Task")}</th><th>{tr("Submitted")}</th><th>{tr("Status")}</th><th /></tr></thead><tbody>
