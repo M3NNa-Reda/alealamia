@@ -114,7 +114,7 @@ export const arMore: Record<string, string> = {
   "New track": "مسار جديد", "Skills library": "مكتبة المهارات", "All skills, including ones not yet in a track.": "كل المهارات، بما فيها غير المضافة لمسار.",
   "New skill": "مهارة جديدة", "No skills yet.": "لا توجد مهارات بعد.", "No skills in this track yet.": "لا توجد مهارات في هذا المسار بعد.", "Add an existing skill": "أضف مهارة موجودة",
   "Create": "إنشاء", "Packages clients can subscribe to. Prices are locked at purchase.": "باقات يمكن للعملاء الاشتراك فيها. يُثبَّت السعر وقت الشراء.",
-  "New package": "باقة جديدة", "Add item": "إضافة بند", "Deactivate": "إيقاف", "Available to clients": "متاحة للعملاء", "Delivery reviews": "مراجعات التسليم",
+  "New package": "باقة جديدة", "Add item": "إضافة بند", "Deactivate": "إيقاف", "Available to clients": "متاحة للعملاء", "Delivery reviews": "مراجعات التسليم", "Freelancer deliveries": "تسليمات الفريلانسر", "Deliveries": "التسليمات",
   "Approve, ask for a revision, or reject. Approval records the freelancer's reward once.": "وافق أو اطلب تعديلًا أو ارفض. تسجَّل مكافأة المستقل مرة واحدة عند الموافقة.",
   "Nothing here.": "لا يوجد شيء هنا.", "Save decision": "حفظ القرار", "Search accounts and switch them on or off.": "ابحث في الحسابات وفعّلها أو أوقفها.",
   "All roles": "كل الأدوار", "Client": "عميل", "Admin": "مدير", "No users found.": "لا يوجد مستخدمون.", "Role": "الدور", "Joined": "تاريخ الانضمام",

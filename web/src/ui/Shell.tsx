@@ -31,7 +31,7 @@ const NAV: Record<Role, Group[]> = {
     { title: "Work", items: [
       { to: "/app/admin/projects", label: "Projects", icon: <IFolder /> },
       { to: "/app/admin/tasks", label: "Tasks", icon: <ITask /> },
-      { to: "/app/admin/submissions", label: "Reviews", icon: <IShield /> },
+      { to: "/app/admin/submissions", label: "Freelancer deliveries", short: "Deliveries", icon: <IShield /> },
       { to: "/app/admin/meetings", label: "Meetings", icon: <ICal /> },
     ] },
     { title: "People", items: [
