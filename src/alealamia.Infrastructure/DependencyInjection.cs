@@ -1,5 +1,7 @@
 ﻿using alealamia.Application.Interfaces.Repositories;
 using alealamia.Application.Interfaces.Services;
+using alealamia.Infrastructure.Services.Audit;
+using alealamia.Infrastructure.Services.Email;
 using alealamia.Infrastructure.Common.Options;
 using alealamia.Infrastructure.Identity;
 using alealamia.Infrastructure.Identity.Entities;
@@ -97,6 +99,19 @@ public static class DependencyInjection
         services.AddScoped<IFreelancerProfileRepository, FreelancerProfileRepository>();
         services.AddScoped<IFreelancerBlockRepository, FreelancerBlockRepository>();
         services.AddScoped<IIdentityService, IdentityService>();
+        services.AddScoped<IAdminNotifier, AdminNotifier>();
+        services.AddScoped<IUserNotifier, UserNotifier>();
+        services.AddScoped<IAuditLogService, AuditLogService>();
+        services.AddHostedService<AuditLogRetentionService>();
+
+        // A reset link is valid for one hour.
+        services.Configure<DataProtectionTokenProviderOptions>(o => o.TokenLifespan = TimeSpan.FromHours(1));
+
+        services.Configure<SmtpEmailOptions>(configuration.GetSection(SmtpEmailOptions.SectionName));
+        services.Configure<AppLinkOptions>(configuration.GetSection(AppLinkOptions.SectionName));
+        services.AddScoped<IEmailSender, SmtpEmailSender>();
+        services.AddSingleton<IAppLinks, AppLinks>();
+        services.AddSingleton<IGoogleTokenVerifier, GoogleTokenVerifier>();
         services.AddScoped<IServiceRepository, ServiceRepository>();
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<IProjectServiceRepository, ProjectServiceRepository>();

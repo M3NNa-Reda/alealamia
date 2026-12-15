@@ -6,6 +6,7 @@ using alealamia.Application;
 using alealamia.Infrastructure;
 using alealamia.Infrastructure.Identity.Entities;
 using alealamia.Infrastructure.Seeders;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.OpenApi;
 
@@ -18,7 +19,7 @@ namespace alealamia.API
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
+            builder.Services.AddControllers(options => options.Filters.Add<AuditActionFilter>()).ConfigureApiBehaviorOptions(options =>
             {
                 // Every 400 carries a readable Detail (the field messages) next to the per-field errors.
                 options.InvalidModelStateResponseFactory = context =>
@@ -44,6 +45,17 @@ namespace alealamia.API
                     };
                 };
             });
+            // Without persisted keys the host regenerates them on every restart, which would invalidate password reset links.
+            var keysPath = builder.Configuration["DataProtection:KeysPath"];
+            if (string.IsNullOrWhiteSpace(keysPath) && !builder.Environment.IsDevelopment())
+                keysPath = Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys");
+            if (!string.IsNullOrWhiteSpace(keysPath))
+            {
+                Directory.CreateDirectory(keysPath);
+                builder.Services.AddDataProtection()
+                    .SetApplicationName("alealamia")
+                    .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+            }
             builder.Services.AddProblemDetails();
             builder.Services.AddExceptionHandler<ApiExceptionHandler>();
             builder.Services.AddApiRateLimiting();

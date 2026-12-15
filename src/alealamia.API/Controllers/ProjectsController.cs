@@ -1,4 +1,4 @@
-using alealamia.API.Helpers.Extensions;
+﻿using alealamia.API.Helpers.Extensions;
 using alealamia.Application.DTOs.Projects;
 using alealamia.Application.Interfaces.Services;
 using alealamia.Domain.Constants;
@@ -19,11 +19,13 @@ public class ProjectsController : ControllerBase
 {
     private readonly IProjectService _projects;
     private readonly IClientProfileService _clientProfiles;
+    private readonly IAdminNotifier _adminNotifier;
 
-    public ProjectsController(IProjectService projects, IClientProfileService clientProfiles)
+    public ProjectsController(IProjectService projects, IClientProfileService clientProfiles, IAdminNotifier adminNotifier)
     {
         _projects = projects;
         _clientProfiles = clientProfiles;
+        _adminNotifier = adminNotifier;
     }
 
     [HttpPost]
@@ -32,6 +34,8 @@ public class ProjectsController : ControllerBase
         dto.ClientProfileId = await _clientProfiles.GetClientProfileIdAsync(User);
 
         var created = await _projects.CreateAsync(dto);
+        await _adminNotifier.NotifyAdminsAsync("New project request",
+            $"A client requested a new project: \"{created.Title}\" (#{created.Id}).", NotificationType.ProjectUpdate);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
@@ -95,11 +99,13 @@ public class AdminProjectsController : ControllerBase
 {
     private readonly IProjectService _projects;
     private readonly IProjectStatusService _statuses;
+    private readonly IUserNotifier _userNotifier;
 
-    public AdminProjectsController(IProjectService projects, IProjectStatusService statuses)
+    public AdminProjectsController(IProjectService projects, IProjectStatusService statuses, IUserNotifier userNotifier)
     {
         _projects = projects;
         _statuses = statuses;
+        _userNotifier = userNotifier;
     }
 
     /// <summary>Projects in one status, or every project when no status is given.</summary>
@@ -127,8 +133,43 @@ public class AdminProjectsController : ControllerBase
     public async Task<ActionResult<ProjectDto>> UpdateStatus(int id, [FromBody] UpdateProjectStatusDto dto)
     {
         dto.ChangedByUserId = User.GetUserId();
-        return Ok(await _statuses.UpdateStatusAsync(id, dto));
+        var project = await _statuses.UpdateStatusAsync(id, dto);
+
+        await _userNotifier.NotifyClientAsync(project.ClientProfileId,
+            project.Status == ProjectStatus.PriceSet ? "Your project has a price" : "Your project was updated",
+            DescribeStatus(project),
+            NotificationType.ProjectUpdate);
+
+        return Ok(project);
     }
+
+    /// <summary>Records how much the client has paid in total (after the receipt is confirmed on WhatsApp).</summary>
+    [HttpPatch("{id:int}/payment")]
+    public async Task<ActionResult<ProjectDto>> SetPayment(int id, [FromBody] SetProjectPaymentDto dto)
+    {
+        var project = await _statuses.SetPaymentAsync(id, dto);
+
+        await _userNotifier.NotifyClientAsync(project.ClientProfileId,
+            "Payment update",
+            project.PaidAmount >= project.FinalPrice
+                ? $"We received the full payment for \"{project.Title}\". Thank you!"
+                : $"We recorded {project.PaidAmount:0.##} of {project.FinalPrice:0.##} {project.Currency} for \"{project.Title}\".",
+            NotificationType.ProjectUpdate);
+
+        return Ok(project);
+    }
+
+    private static string DescribeStatus(ProjectDto project) => project.Status switch
+    {
+        ProjectStatus.UnderReview => $"\"{project.Title}\" is now under review by our team.",
+        ProjectStatus.PriceSet => project.FinalPrice is null
+            ? $"A price was set for \"{project.Title}\". Open the project to review it."
+            : $"A price of {project.FinalPrice:0.##} was set for \"{project.Title}\". Open the project to review it.",
+        ProjectStatus.InProgress => $"Work on \"{project.Title}\" has started.",
+        ProjectStatus.Completed => $"\"{project.Title}\" is completed.",
+        ProjectStatus.Cancelled => $"\"{project.Title}\" was cancelled.",
+        _ => $"The status of \"{project.Title}\" changed."
+    };
 
     [HttpGet("{id:int}/status-history")]
     public async Task<ActionResult<IEnumerable<ProjectStatusHistoryDto>>> GetHistory(int id)

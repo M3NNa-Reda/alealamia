@@ -94,8 +94,19 @@ namespace alealamia.Application.Services
                 });
             }
 
+            var portfolio = await _unitOfWork.Repository<PortfolioItem>()
+                .FindByConditionAsync(x => x.FreelancerProfileId == freelancer.Id);
+
             return new FreelancerReviewDetailsDto
             {
+                SkillTestScore = freelancer.SkillTestScore,
+                Portfolio = portfolio.Select(x => new FreelancerReviewPortfolioDto
+                {
+                    Title = x.Title,
+                    Description = x.Description,
+                    ProjectUrl = x.ProjectUrl,
+                    IsPublished = x.IsPublished
+                }).ToList(),
                 Id = freelancer.Id,
                 FullName = $"{user.FirstName} {user.LastName}",
                 Email = user.Email ?? string.Empty,

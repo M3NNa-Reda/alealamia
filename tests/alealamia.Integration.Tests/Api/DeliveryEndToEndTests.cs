@@ -123,6 +123,19 @@ public class DeliveryEndToEndTests
     }
 
     [SqlServerFact]
+    public async System.Threading.Tasks.Task TheAdminSubmissionList_ShowsDeliveries_WithoutATaskId()
+    {
+        var (_, freelancer, task) = await AssignedTaskAsync();
+        var submission = await SubmitAsync(freelancer, task.Id, "Work");
+
+        var all = await _api.Admin.GetAsAsync<List<TaskSubmissionDto>>("api/admin/submissions");
+        Assert.Contains(all, s => s.Id == submission.Id && s.TaskId == task.Id && s.Status == SubmissionStatus.Submitted);
+
+        var forTask = await _api.Admin.GetAsAsync<List<TaskSubmissionDto>>($"api/admin/submissions?taskId={task.Id}");
+        Assert.Equal(submission.Id, Assert.Single(forTask).Id);
+    }
+
+    [SqlServerFact]
     public async System.Threading.Tasks.Task ARevisionRequest_NeedsFeedbackAndAFutureDeadline()
     {
         var (_, freelancer, task) = await AssignedTaskAsync();

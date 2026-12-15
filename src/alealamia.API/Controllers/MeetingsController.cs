@@ -1,4 +1,4 @@
-using alealamia.API.Helpers.Extensions;
+﻿using alealamia.API.Helpers.Extensions;
 using alealamia.Application.DTOs.Meetings;
 using alealamia.Application.Interfaces.Services;
 using alealamia.Domain.Constants;
@@ -17,12 +17,14 @@ public class MeetingsController : ControllerBase
     private readonly IMeetingService _meetings;
     private readonly IProjectService _projects;
     private readonly IClientProfileService _clientProfiles;
+    private readonly IAdminNotifier _adminNotifier;
 
-    public MeetingsController(IMeetingService meetings, IProjectService projects, IClientProfileService clientProfiles)
+    public MeetingsController(IMeetingService meetings, IProjectService projects, IClientProfileService clientProfiles, IAdminNotifier adminNotifier)
     {
         _meetings = meetings;
         _projects = projects;
         _clientProfiles = clientProfiles;
+        _adminNotifier = adminNotifier;
     }
 
     [HttpPost]
@@ -36,6 +38,8 @@ public class MeetingsController : ControllerBase
         dto.ClientProfileId = clientProfileId;
 
         var created = await _meetings.CreateAsync(dto);
+        await _adminNotifier.NotifyAdminsAsync("New meeting request",
+            $"A client asked for a meeting on project #{dto.ProjectId}.", NotificationType.ProjectUpdate);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
@@ -57,6 +61,7 @@ public class ReviewMeetingRequest
 {
     public MeetingStatus Status { get; set; }
     public string? AdminNotes { get; set; }
+    public string? MeetingUrl { get; set; }
 }
 
 /// <summary>The admin accepts or rejects a proposed meeting.</summary>
@@ -66,10 +71,12 @@ public class ReviewMeetingRequest
 public class AdminMeetingsController : ControllerBase
 {
     private readonly IMeetingService _meetings;
+    private readonly IUserNotifier _userNotifier;
 
-    public AdminMeetingsController(IMeetingService meetings)
+    public AdminMeetingsController(IMeetingService meetings, IUserNotifier userNotifier)
     {
         _meetings = meetings;
+        _userNotifier = userNotifier;
     }
 
     /// <summary>Meetings waiting for an answer, or the meetings in the given status.</summary>
@@ -90,11 +97,23 @@ public class AdminMeetingsController : ControllerBase
 
     [HttpPatch("{id:int}/review")]
     public async Task<ActionResult<MeetingDto>> Review(int id, [FromBody] ReviewMeetingRequest request)
-        => Ok(await _meetings.ReviewAsync(new ReviewMeetingDto
+    {
+        var meeting = await _meetings.ReviewAsync(new ReviewMeetingDto
         {
             MeetingId = id,
             Status = request.Status,
             AdminNotes = request.AdminNotes,
+            MeetingUrl = request.MeetingUrl,
             ReviewedByUserId = User.GetUserId()
-        }));
+        });
+
+        await _userNotifier.NotifyClientAsync(meeting.ClientProfileId,
+            meeting.Status == MeetingStatus.Accepted ? "Your meeting was accepted" : "Your meeting request was declined",
+            meeting.Status == MeetingStatus.Accepted
+                ? $"The meeting on {meeting.ProposedAt:yyyy-MM-dd HH:mm} UTC is confirmed." + (meeting.MeetingUrl is null ? "" : " Join link: " + meeting.MeetingUrl)
+                : "Please propose another time from the Meetings page.",
+            NotificationType.ProjectUpdate);
+
+        return Ok(meeting);
+    }
 }

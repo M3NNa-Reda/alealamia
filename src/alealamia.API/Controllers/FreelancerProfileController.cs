@@ -2,6 +2,7 @@ using alealamia.API.Helpers.Extensions;
 using alealamia.Application.DTOs.Freelancer;
 using alealamia.Application.Interfaces.Services;
 using alealamia.Domain.Constants;
+using alealamia.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,11 +14,14 @@ namespace alealamia.API.Controllers
     public class FreelancerProfileController : ControllerBase
     {
         private readonly IFreelancerProfileService _freelancerProfileService;
+        private readonly IAdminNotifier _adminNotifier;
 
         public FreelancerProfileController(
-            IFreelancerProfileService freelancerProfileService)
+            IFreelancerProfileService freelancerProfileService,
+            IAdminNotifier adminNotifier)
         {
             _freelancerProfileService = freelancerProfileService;
+            _adminNotifier = adminNotifier;
         }
 
         [HttpPost]
@@ -31,6 +35,9 @@ namespace alealamia.API.Controllers
 
             if (!result.Succeeded)
                 return BadRequest(result);
+
+            await _adminNotifier.NotifyAdminsAsync("Freelancer waiting for approval",
+                "A freelancer completed their profile and is waiting for approval.", NotificationType.General);
 
             return Ok(new
             {
@@ -85,6 +92,9 @@ namespace alealamia.API.Controllers
             if (!result.Succeeded)
                 return BadRequest(result);
 
+            await _adminNotifier.NotifyAdminsAsync("Track change needs approval",
+                "A freelancer changed their track and is waiting for approval.", NotificationType.General);
+
             return Ok(new
             {
                 Message = "Track change request submitted successfully. Your profile is pending admin approval."
@@ -109,6 +119,22 @@ namespace alealamia.API.Controllers
                     ? "You are now available for new task offers."
                     : "You will not receive new task offers until you switch availability back on."
             });
+        }
+
+        [HttpGet("skill-test")]
+        public async Task<IActionResult> GetSkillTest()
+        {
+            var test = await _freelancerProfileService.GetSkillTestAsync(User.GetUserId());
+            if (test == null) return NotFound(new { Message = "Freelancer profile does not exist." });
+            return Ok(test);
+        }
+
+        [HttpPost("skill-test")]
+        public async Task<IActionResult> SubmitSkillTest([FromBody] SubmitSkillTestDto dto)
+        {
+            var (result, error) = await _freelancerProfileService.SubmitSkillTestAsync(User.GetUserId(), dto);
+            if (result == null) return BadRequest(new { Message = error });
+            return Ok(result);
         }
 
         [HttpGet("status")]

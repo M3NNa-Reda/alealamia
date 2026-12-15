@@ -2,6 +2,7 @@ using alealamia.API.Helpers.Extensions;
 using alealamia.Application.DTOs.MarketingPackages;
 using alealamia.Application.Interfaces.Services;
 using alealamia.Domain.Constants;
+using alealamia.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -101,15 +102,18 @@ public class ProjectMarketingController : ControllerBase
     private readonly IProjectMarketingPackageService _subscriptions;
     private readonly IProjectService _projects;
     private readonly IClientProfileService _clientProfiles;
+    private readonly IAdminNotifier _adminNotifier;
 
     public ProjectMarketingController(
         IProjectMarketingPackageService subscriptions,
         IProjectService projects,
-        IClientProfileService clientProfiles)
+        IClientProfileService clientProfiles,
+        IAdminNotifier adminNotifier)
     {
         _subscriptions = subscriptions;
         _projects = projects;
         _clientProfiles = clientProfiles;
+        _adminNotifier = adminNotifier;
     }
 
     [HttpPost]
@@ -122,8 +126,11 @@ public class ProjectMarketingController : ControllerBase
         var created = await _subscriptions.PurchaseAsync(new PurchaseMarketingPackageDto
         {
             ProjectId = projectId,
-            MarketingPackageId = request.MarketingPackageId
+            MarketingPackageId = request.MarketingPackageId,
+            Platforms = request.Platforms
         });
+        await _adminNotifier.NotifyAdminsAsync("New marketing subscription",
+            $"A client subscribed project #{projectId} to \"{created.PackageName}\".", NotificationType.ProjectUpdate);
         return CreatedAtAction(nameof(GetById), new { projectId, id = created.Id }, created);
     }
 
