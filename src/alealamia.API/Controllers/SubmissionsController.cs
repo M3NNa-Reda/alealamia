@@ -119,10 +119,18 @@ public class AdminSubmissionsController : ControllerBase
         _files = files;
     }
 
-    /// <summary>The submissions of one task, oldest first.</summary>
+    /// <summary>
+    /// The submissions of one task when taskId is given, otherwise every submission,
+    /// newest first, so the admin's delivery list is never empty by accident.
+    /// </summary>
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<TaskSubmissionDto>>> GetByTask([FromQuery] int taskId)
-        => Ok((await _submissions.GetByTaskIdAsync(taskId)).OrderBy(s => s.SubmittedAt));
+    public async Task<ActionResult<IEnumerable<TaskSubmissionDto>>> GetAll([FromQuery] int? taskId)
+    {
+        if (taskId is int id)
+            return Ok((await _submissions.GetByTaskIdAsync(id)).OrderBy(s => s.SubmittedAt));
+
+        return Ok((await _submissions.GetAllAsync()).OrderByDescending(s => s.SubmittedAt));
+    }
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<TaskSubmissionDetailsDto>> GetById(int id)
