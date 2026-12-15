@@ -89,6 +89,19 @@ namespace alealamia.Application.Services
             return result;
         }
 
+        public async Task<IEnumerable<TaskSubmissionDto>> GetAllAsync()
+        {
+            var all = await _unitOfWork.TaskSubmissionRepository.GetAllAsync();
+
+            return all.Select(t => new TaskSubmissionDto
+            {
+                Id = t.Id,
+                TaskId = t.TaskId,
+                Status = t.Status,
+                SubmittedAt = t.SubmittedAt
+            });
+        }
+
         public async Task<TaskSubmissionDetailsDto> UpdateSubmissionAsync(int id, int freelancerProfileId, UpdateTaskSubmissionDto dto)
         {
             var taskSubmission = await _unitOfWork.TaskSubmissionRepository.GetByIdAsync(id);
