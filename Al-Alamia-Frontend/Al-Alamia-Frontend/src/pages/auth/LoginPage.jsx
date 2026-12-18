@@ -305,6 +305,15 @@ function LoginPage() {
                 )}
               </div>
 
+              <div className="-mt-2 text-right">
+                <Link
+                  to="/forgot-password"
+                  className="text-xs font-medium text-orange-400 transition hover:text-orange-300"
+                >
+                  Forgot your password?
+                </Link>
+              </div>
+
               <motion.button
                 whileHover={reduceMotion ? {} : { scale: 1.015 }}
                 whileTap={reduceMotion ? {} : { scale: 0.98 }}
