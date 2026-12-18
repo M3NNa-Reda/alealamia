@@ -22,6 +22,7 @@ import {
 } from "../../../services/adminTaskReviewServices";
 
 import { getAdminTaskLedger } from "../../../services/adminFinanceServices";
+import AdminTaskManagePanel from "../../../components/admin/AdminTaskManagePanel";
 
 const statusLabels = {
   0: "Draft",
@@ -818,6 +819,8 @@ function AdminTaskDetailsPage() {
             Refresh
           </button>
         </div>
+
+        <AdminTaskManagePanel key={`${task.id}-${task.status}`} task={task} onChanged={fetchDetails} />
 
         <section className="mb-6 rounded-xl border border-[#4A4D50] bg-[#3A3D40] p-6">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">

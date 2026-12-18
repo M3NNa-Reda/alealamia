@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AuthContext from "./AuthContext";
+import { logoutRequest } from "../services/authServices";
 
 function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -16,6 +17,9 @@ function AuthProvider({ children }) {
     setUser(authData.user);
 
     localStorage.setItem("token", authData.token);
+    if (authData.refreshToken) {
+      localStorage.setItem("refreshToken", authData.refreshToken);
+    }
     localStorage.setItem("user", JSON.stringify(authData.user));
   };
 
@@ -33,10 +37,17 @@ function AuthProvider({ children }) {
   };
 
   const logout = () => {
+    // Revoke the refresh token on the server (best effort), then clear locally.
+    const refreshToken = localStorage.getItem("refreshToken");
+    if (refreshToken) {
+      logoutRequest(refreshToken).catch(() => {});
+    }
+
     setToken(null);
     setUser(null);
 
     localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
     localStorage.removeItem("user");
   };
 
