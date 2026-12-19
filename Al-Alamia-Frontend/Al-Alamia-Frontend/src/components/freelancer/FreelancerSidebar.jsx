@@ -11,6 +11,7 @@ import {
   Wallet,
   Bell,
   Headset,
+  ClipboardCheck,
 } from "lucide-react";
 
 function FreelancerSidebar() {
@@ -66,6 +67,11 @@ function FreelancerSidebar() {
       name: "My Portfolio",
       path: "/freelancer/portfolio",
       icon: BriefcaseBusiness,
+    },
+    {
+      name: "Skills Check",
+      path: "/freelancer/skill-test",
+      icon: ClipboardCheck,
     },
     {
       name: "Account Settings",

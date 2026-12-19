@@ -45,3 +45,12 @@ Set in `appsettings.Production.json` on the host (or environment variables):
 3. Client creates a project; admin creates and publishes a task; freelancer accepts and submits; admin reviews.
 4. "Forgot your password?" sends an e-mail whose link opens `/reset-password`.
 5. Browser console shows no CORS or 401 loops.
+
+## 5. Client tests
+
+```bash
+cd Al-Alamia-Frontend/Al-Alamia-Frontend
+npm test          # vitest, 57 tests: session refresh, route guards, solutions, skills check, password reset, admin task panel
+```
+
+The tests mock the network, so they run without the API. The API has its own suite (`dotnet test`).

@@ -7,7 +7,7 @@ export const API_BASE_URL = `${API_ROOT}/api`;
 
 const api = axios.create({ baseURL: API_BASE_URL });
 // Separate client for the refresh call so it never re-enters the interceptors.
-const bare = axios.create({ baseURL: API_BASE_URL });
+export const refreshClient = axios.create({ baseURL: API_BASE_URL });
 
 const AUTH_PATHS = ["/Auth/login", "/Auth/register", "/Auth/refresh", "/Auth/logout"];
 
@@ -33,7 +33,7 @@ const refreshAccessToken = () => {
     const refreshToken = localStorage.getItem("refreshToken");
     if (!refreshToken) return Promise.reject(new Error("No refresh token"));
 
-    refreshing = bare
+    refreshing = refreshClient
       .post("/Auth/refresh", { refreshToken })
       .then((res) => {
         const data = res.data?.data;

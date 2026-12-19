@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import {
   ArrowLeft,
@@ -16,14 +16,21 @@ import {
   createProject,
   getAvailableServices,
 } from "../../services/projectServices";
+import { getSolutionBySlug } from "../../services/solutionServices";
+import { clearOrder } from "../../utils/pendingOrder";
+import { formatMoney } from "../../data/solutionCategories";
 
 function CreateProjectPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const solutionSlug = searchParams.get("solution");
+  const wantsChanges = searchParams.get("customize") === "1";
+  const [solution, setSolution] = useState(null);
 
   const [formData, setFormData] = useState({
     title: "",
     description: "",
-    currency: "USD",
+    currency: "EGP",
     hasCustomization: false,
   });
 
@@ -58,6 +65,40 @@ function CreateProjectPage() {
   useEffect(() => {
     fetchServices();
   }, []);
+
+  // Arriving from a solution page: pre-fill the title, description and service.
+  useEffect(() => {
+    if (!solutionSlug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(solutionSlug)) return;
+
+    let active = true;
+
+    getSolutionBySlug(solutionSlug)
+      .then((found) => {
+        if (!active) return;
+        setSolution(found);
+        setFormData((previous) => ({
+          ...previous,
+          title: previous.title || found.name,
+          description:
+            previous.description || `I would like to order: ${found.name}.`,
+          hasCustomization: wantsChanges || previous.hasCustomization,
+        }));
+        if (found.serviceId) {
+          setSelectedServices((previous) =>
+            previous.length > 0
+              ? previous
+              : [{ serviceId: found.serviceId, customizationDetails: "" }]
+          );
+        }
+      })
+      .catch(() => {
+        toast.info("That solution is no longer available. You can describe your project instead.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [solutionSlug, wantsChanges]);
 
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
@@ -125,7 +166,16 @@ function CreateProjectPage() {
 
     const projectData = {
       title: formData.title.trim(),
-      description: formData.description.trim(),
+      description: (
+        formData.description.trim() +
+        (solution && solution.price > 0
+          ? `\n\nPrice shown for ${solution.name}: ${formatMoney(solution.price)}${
+              formData.hasCustomization && solution.customizationPrice != null
+                ? ` + ${formatMoney(solution.customizationPrice)} for changes`
+                : ""
+            }.`
+          : "")
+      ).slice(0, 4000),
       hasCustomization: formData.hasCustomization,
       currency: formData.currency,
       services: selectedServices.map((service) => ({
@@ -140,6 +190,7 @@ function CreateProjectPage() {
       setSubmitting(true);
 
       await createProject(projectData);
+      clearOrder();
 
       toast.success("Your project has been submitted successfully.");
 
