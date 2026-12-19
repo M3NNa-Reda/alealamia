@@ -31,6 +31,10 @@ public static class DependencyInjection
         if (string.IsNullOrWhiteSpace(jwtOptions.Key) || string.IsNullOrWhiteSpace(jwtOptions.Issuer) || string.IsNullOrWhiteSpace(jwtOptions.Audience))
             throw new InvalidOperationException("Jwt:Key, Jwt:Issuer and Jwt:Audience must be set (user secrets or environment variables).");
 
+        // HS256 needs at least 256 bits; fail at start-up instead of on the first sign-in.
+        if (Encoding.UTF8.GetByteCount(jwtOptions.Key) < 32)
+            throw new InvalidOperationException("Jwt:Key must be at least 32 characters long.");
+
         services.AddSingleton(jwtOptions);
 
         services.AddScoped<IJwtService, JwtService>();
