@@ -140,6 +140,12 @@ function Footer() {
                   How It Works
                 </a>
               </motion.li>
+
+              <motion.li variants={linkVariants}>
+                <Link to="/solutions" className="transition hover:text-[#FF593D]">
+                  Solutions
+                </Link>
+              </motion.li>
             </motion.ul>
           </motion.div>
 
@@ -192,9 +198,17 @@ function Footer() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="flex flex-col items-start justify-between gap-5 pt-8 sm:flex-row sm:items-center"
         >
-          <p className="text-xs text-neutral-500">
-            © {new Date().getFullYear()} Al-Alamia. All rights reserved.
-          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <p className="text-xs text-neutral-500">
+              © {new Date().getFullYear()} Al-Alamia. All rights reserved.
+            </p>
+            <Link to="/terms" className="text-xs text-neutral-500 transition hover:text-white">
+              Terms
+            </Link>
+            <Link to="/privacy" className="text-xs text-neutral-500 transition hover:text-white">
+              Privacy
+            </Link>
+          </div>
 
           <motion.a
             href="#"

@@ -5,6 +5,13 @@ import LoginPage from "../pages/auth/LoginPage.jsx";
 import RegisterPage from "../pages/auth/RegisterPage.jsx";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage.jsx";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage.jsx";
+import SolutionsPage from "../pages/public/SolutionsPage.jsx";
+import SolutionDetailsPage from "../pages/public/SolutionDetailsPage.jsx";
+import { PrivacyPage, TermsPage } from "../pages/public/LegalPages.jsx";
+import AdminSolutionsPage from "../pages/admin/solutions/AdminSolutionsPage.jsx";
+import AdminTracksPage from "../pages/admin/tracks/AdminTracksPage.jsx";
+import AdminActivityPage from "../pages/admin/activity/AdminActivityPage.jsx";
+import SkillTestPage from "../pages/freelancer/SkillTestPage.jsx";
 
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import AdminLayout from "../layouts/AdminLayout.jsx";
@@ -65,6 +72,11 @@ function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
 
+      <Route path="/solutions" element={<SolutionsPage />} />
+      <Route path="/solutions/:slug" element={<SolutionDetailsPage />} />
+      <Route path="/terms" element={<TermsPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+
       <Route
         path="/admin"
         element={
@@ -113,6 +125,9 @@ function AppRoutes() {
 
         <Route path="meetings" element={<AdminMeetingsPage />} />
         <Route path="support" element={<AdminSupportTicketsPage />} />
+        <Route path="solutions" element={<AdminSolutionsPage />} />
+        <Route path="tracks" element={<AdminTracksPage />} />
+        <Route path="activity" element={<AdminActivityPage />} />
       </Route>
 
       <Route
@@ -299,6 +314,15 @@ function AppRoutes() {
         element={
           <ProtectedRoute allowedRoles={["Freelancer"]}>
             <PortfolioPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/freelancer/skill-test"
+        element={
+          <ProtectedRoute allowedRoles={["Freelancer"]}>
+            <SkillTestPage />
           </ProtectedRoute>
         }
       />

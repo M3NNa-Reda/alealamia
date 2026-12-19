@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -12,12 +12,16 @@ function RegisterPage() {
   const { login } = useAuth();
   const reduceMotion = useReducedMotion();
 
+  const [searchParams] = useSearchParams();
+  const requestedRole = searchParams.get("role");
+  const initialRole = ["Client", "Freelancer"].includes(requestedRole) ? requestedRole : "";
+
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
     email: "",
     password: "",
-    role: "",
+    role: initialRole,
   });
 
   const [errors, setErrors] = useState({});

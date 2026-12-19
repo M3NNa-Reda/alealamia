@@ -11,6 +11,9 @@ import {
   Megaphone,
   ShieldBan,
   BriefcaseBusiness,
+  Package,
+  Layers,
+  History,
   LogOut,
   ChevronDown,
 } from "lucide-react";
@@ -50,6 +53,16 @@ const navigationItems = [
     icon: BriefcaseBusiness,
   },
   {
+    title: "Solutions",
+    path: "/admin/solutions",
+    icon: Package,
+  },
+  {
+    title: "Tracks & Skills",
+    path: "/admin/tracks",
+    icon: Layers,
+  },
+  {
     title: "Marketing Packages",
     path: "/admin/marketing/packages",
     icon: Megaphone,
@@ -63,6 +76,11 @@ const navigationItems = [
     title: "Support Tickets",
     path: "/admin/support",
     icon: Headset,
+  },
+  {
+    title: "Activity",
+    path: "/admin/activity",
+    icon: History,
   },
 ];
 

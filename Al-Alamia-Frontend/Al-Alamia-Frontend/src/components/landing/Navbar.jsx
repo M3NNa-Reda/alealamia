@@ -11,6 +11,7 @@ function Navbar() {
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Services", href: "/#services" },
+    { label: "Solutions", href: "/solutions" },
     { label: "How It Works", href: "/#how-it-works" },
   ];
 
