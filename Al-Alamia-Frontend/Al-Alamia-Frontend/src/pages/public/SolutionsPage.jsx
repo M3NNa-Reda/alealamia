@@ -53,14 +53,13 @@ function SolutionsPage() {
           for changes.
         </p>
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" role="list">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" aria-label="Solution groups">
           {SOLUTION_CATEGORIES.map((c) => {
             const on = category === c.key;
             return (
               <button
                 key={c.key}
                 type="button"
-                role="listitem"
                 aria-pressed={on}
                 onClick={() => pick(c.key)}
                 className={`rounded-2xl border p-4 text-left transition ${
