@@ -73,6 +73,10 @@ public sealed class ApiFixture : IAsyncLifetime
             // The background deadline monitor is switched off: tests run its logic explicitly (RunNoShowCheckAsync).
             builder.UseSetting("DeadlineMonitor:Enabled", "false");
 
+            // Every test calls the API from the same address, so the per-IP safety net is lifted by default.
+            // A test that checks it passes its own value, which wins because it is applied after this one.
+            builder.UseSetting("RateLimiting:Global:PermitLimit", "1000000");
+
             foreach (var (key, value) in settings)
                 builder.UseSetting(key, value);
         });
