@@ -1,4 +1,5 @@
 import axios from "axios";
+import { markUtc } from "../utils/utcDates";
 
 // Dev: empty -> "/api" goes through the Vite proxy.
 // Production: VITE_API_URL=https://<api-host> (no trailing slash, no /api).
@@ -51,7 +52,10 @@ const refreshAccessToken = () => {
 };
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    response.data = markUtc(response.data);
+    return response;
+  },
   async (error) => {
     const original = error.config;
     const status = error.response?.status;
