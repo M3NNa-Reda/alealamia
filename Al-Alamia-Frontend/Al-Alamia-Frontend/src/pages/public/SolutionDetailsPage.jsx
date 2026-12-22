@@ -8,6 +8,8 @@ import { categoryTitle } from "../../data/solutionCategories";
 import { useAuth } from "../../context/useAuth";
 import { rememberOrder, orderPath } from "../../utils/pendingOrder";
 import { CONTACT, waLink } from "../../config/contact";
+import { isRtl, localized } from "../../i18n/index.jsx";
+import { SolutionCover, SolutionGallery } from "../../components/landing/SolutionImage.jsx";
 
 function SolutionDetails({ slug }) {
   const navigate = useNavigate();
@@ -52,14 +54,14 @@ function SolutionDetails({ slug }) {
   };
 
   const whatsapp = solution
-    ? waLink(`Hello Al-Alamia, I have a question about: ${solution.name}`)
+    ? waLink(`Hello Al-Alamia, I have a question about: ${localized(solution, "name")}`)
     : null;
 
   return (
     <PublicLayout>
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 lg:px-10">
         <Link to="/solutions" className="text-sm text-neutral-400 transition hover:text-white">
-          ← All solutions
+          {isRtl() ? "→" : "←"} All solutions
         </Link>
 
         {loading ? (
@@ -86,17 +88,24 @@ function SolutionDetails({ slug }) {
                 {categoryTitle(solution.category)}
               </span>
               <h1 className="mt-4 break-words text-4xl font-semibold tracking-tight">
-                {solution.name}
+                {localized(solution, "name")}
               </h1>
-              <p className="mt-3 break-words text-lg text-neutral-400">{solution.tagline}</p>
-
-              <p className="mt-8 whitespace-pre-line break-words leading-7 text-neutral-300">
-                {solution.description}
+              <p className="mt-3 break-words text-lg text-neutral-400">
+                {localized(solution, "tagline")}
               </p>
 
-              {solution.features?.length > 0 && (
+              <div className="mt-8">
+                <SolutionCover slug={solution.slug} alt={localized(solution, "name")} />
+                <SolutionGallery slug={solution.slug} alt={localized(solution, "name")} />
+              </div>
+
+              <p className="mt-8 whitespace-pre-line break-words leading-7 text-neutral-300">
+                {localized(solution, "description")}
+              </p>
+
+              {(isRtl() && solution.featuresAr?.length ? solution.featuresAr : solution.features)?.length > 0 && (
                 <ul className="mt-8 space-y-3">
-                  {solution.features.map((feature) => (
+                  {(isRtl() && solution.featuresAr?.length ? solution.featuresAr : solution.features).map((feature) => (
                     <li key={feature} className="flex gap-3 break-words text-sm text-neutral-300">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF593D]" />
                       {feature}

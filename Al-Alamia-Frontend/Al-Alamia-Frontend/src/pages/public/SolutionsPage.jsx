@@ -62,7 +62,7 @@ function SolutionsPage() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => pick(c.key)}
-                className={`rounded-2xl border p-4 text-left transition ${
+                className={`rounded-2xl border p-4 text-start transition ${
                   on
                     ? "border-[#FF593D] bg-[#FF593D]/10"
                     : "border-white/10 bg-white/[0.03] hover:border-white/25"

@@ -1067,7 +1067,7 @@ function AdminTaskDetailsPage() {
                 ) : eligibleFreelancers.length > 0 ? (
                   <>
                     <div className="mb-4 overflow-x-auto rounded-lg border border-[#4A4D50]">
-                      <table className="w-full text-left text-sm">
+                      <table className="w-full text-start text-sm">
                         <thead className="bg-[#303336] text-[#B7B8B8]">
                           <tr>
                             <th className="px-4 py-3">Profile ID</th>
@@ -1624,7 +1624,7 @@ function AdminTaskDetailsPage() {
                     >
                       Feedback
                       {decision !== "" && Number(decision) !== 0 && (
-                        <span className="ml-2 text-red-400">
+                        <span className="ms-2 text-red-400">
                           Required
                         </span>
                       )}
@@ -1640,7 +1640,7 @@ function AdminTaskDetailsPage() {
                       className="w-full resize-y rounded-lg border border-[#4A4D50] bg-[#303336] px-4 py-3 text-[#F3F1ED] outline-none focus:border-[#D95B53]"
                     />
 
-                    <p className="mt-1 text-right text-xs text-[#B7B8B8]">
+                    <p className="mt-1 text-end text-xs text-[#B7B8B8]">
                       {feedback.length}/2000
                     </p>
                   </div>
@@ -1746,7 +1746,7 @@ function AdminTaskDetailsPage() {
                   className="w-full resize-y rounded-lg border border-[#4A4D50] bg-[#303336] px-4 py-3 text-[#F3F1ED] outline-none focus:border-[#D95B53]"
                 />
 
-                <p className="mt-1 text-right text-xs text-[#B7B8B8]">
+                <p className="mt-1 text-end text-xs text-[#B7B8B8]">
                   {notes.length}/2000
                 </p>
               </div>

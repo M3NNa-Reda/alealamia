@@ -187,7 +187,7 @@ function AdminProjectsPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[850px] text-left">
+              <table className="w-full min-w-[850px] text-start">
                 <thead className="bg-[#303336] text-sm text-[#B7B8B8]">
                   <tr>
                     <th className="px-6 py-4 font-medium">Project</th>

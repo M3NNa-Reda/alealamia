@@ -249,7 +249,7 @@ function BlockedFreelancersPage() {
                   <div className="relative mb-5">
                     <Search
                       size={18}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#85898C]"
+                      className="absolute start-4 top-1/2 -translate-y-1/2 text-[#85898C]"
                     />
 
                     <input
@@ -259,7 +259,7 @@ function BlockedFreelancersPage() {
                         setFreelancerSearch(e.target.value)
                       }
                       placeholder="Search by name, email, title or track..."
-                      className="w-full rounded-lg border border-[#4A4D50] bg-[#303336] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-[#85898C] focus:border-[#D95B53]"
+                      className="w-full rounded-lg border border-[#4A4D50] bg-[#303336] py-3 ps-11 pe-4 text-sm text-white outline-none transition placeholder:text-[#85898C] focus:border-[#D95B53]"
                     />
                   </div>
 
@@ -407,7 +407,7 @@ function BlockedFreelancersPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[850px] text-left">
+              <table className="w-full min-w-[850px] text-start">
                 <thead className="bg-[#303336] text-sm text-[#B7B8B8]">
                   <tr>
                     <th className="px-6 py-4 font-medium">

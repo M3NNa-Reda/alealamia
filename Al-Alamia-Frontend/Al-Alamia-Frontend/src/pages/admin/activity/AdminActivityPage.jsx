@@ -77,25 +77,25 @@ function AdminActivityPage() {
         ) : items.length === 0 ? (
           <p className="text-[#B7B8B8]">No activity yet.</p>
         ) : (
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full min-w-[640px] text-start text-sm">
             <thead className="text-xs uppercase tracking-wide text-[#B7B8B8]">
               <tr>
-                <th className="pb-3 pr-4">When</th>
-                <th className="pb-3 pr-4">Who</th>
-                <th className="pb-3 pr-4">Action</th>
+                <th className="pb-3 pe-4">When</th>
+                <th className="pb-3 pe-4">Who</th>
+                <th className="pb-3 pe-4">Action</th>
                 <th className="pb-3">Request</th>
               </tr>
             </thead>
             <tbody>
               {items.map((x) => (
                 <tr key={x.id} className="border-t border-[#4A4D50] align-top">
-                  <td className="py-3 pr-4 whitespace-nowrap">{new Date(x.createdAt).toLocaleString()}</td>
-                  <td className="py-3 pr-4">
+                  <td className="py-3 pe-4 whitespace-nowrap">{new Date(x.createdAt).toLocaleString()}</td>
+                  <td className="py-3 pe-4">
                     <div className="break-all font-medium">{x.userEmail ?? "—"}</div>
                     <div className="text-xs text-[#B7B8B8]">{x.role ?? ""}</div>
                   </td>
-                  <td className="py-3 pr-4">
-                    <span className="mr-2 rounded bg-[#303336] px-2 py-0.5 text-xs">{x.method}</span>
+                  <td className="py-3 pe-4">
+                    <span className="me-2 rounded bg-[#303336] px-2 py-0.5 text-xs">{x.method}</span>
                     {x.action}
                   </td>
                   <td className="break-all py-3 text-xs text-[#B7B8B8]">{x.path}</td>

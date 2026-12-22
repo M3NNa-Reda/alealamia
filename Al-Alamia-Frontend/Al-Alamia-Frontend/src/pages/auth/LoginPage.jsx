@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { BrandMark, Wordmark } from "../../components/brand/BrandMark.jsx";
+import { LangSwitch } from "../../i18n/index.jsx";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { motion, useReducedMotion } from "motion/react";
@@ -160,8 +162,8 @@ function LoginPage() {
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#171513] px-5 py-6 text-white sm:px-8 sm:py-4">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_20%,rgba(180,83,9,0.13),transparent_38%),radial-gradient(ellipse_at_85%_75%,rgba(8,145,178,0.12),transparent_38%),linear-gradient(135deg,#211d19_0%,#171513_48%,#191b1b_100%)]" />
 
-      <div className="pointer-events-none absolute -left-40 top-10 h-[420px] w-[420px] rounded-full bg-orange-500/10 blur-[130px]" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-[420px] w-[420px] rounded-full bg-cyan-500/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -start-40 top-10 h-[420px] w-[420px] rounded-full bg-orange-500/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -end-40 bottom-0 h-[420px] w-[420px] rounded-full bg-cyan-500/10 blur-[130px]" />
 
       <div className="pointer-events-none absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:70px_70px]" />
 
@@ -171,18 +173,20 @@ function LoginPage() {
         variants={entrance}
         className="relative z-10 w-full max-w-[460px]"
       >
-        <Link
-          to="/"
-          className="mb-5 flex items-center justify-center gap-2 text-xl font-bold tracking-tight"
-        >
-          <span>AL-</span>
-          <span className="text-orange-400">ALAMIA</span>
-          <span className="ml-1 h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.9)]" />
-        </Link>
+        <div className="mb-5 flex flex-col items-center gap-3">
+          <Link
+            to="/"
+            className="flex items-center justify-center gap-2.5 text-xl font-bold tracking-tight"
+          >
+            <BrandMark size={34} />
+            <Wordmark variant="capsAccent" accent="text-orange-400" />
+          </Link>
+          <LangSwitch className="text-neutral-300" />
+        </div>
 
         <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.12] bg-[#24211f]/85 p-6 shadow-[0_30px_100px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:p-8">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-orange-400/[0.09] blur-[90px]" />
-          <div className="pointer-events-none absolute -bottom-28 -left-24 h-64 w-64 rounded-full bg-cyan-400/[0.07] blur-[90px]" />
+          <div className="pointer-events-none absolute -end-24 -top-24 h-64 w-64 rounded-full bg-orange-400/[0.09] blur-[90px]" />
+          <div className="pointer-events-none absolute -bottom-28 -start-24 h-64 w-64 rounded-full bg-cyan-400/[0.07] blur-[90px]" />
 
           <div className="relative">
             <div className="mb-6">
@@ -250,7 +254,7 @@ function LoginPage() {
                     onChange={handleChange}
                     autoComplete="current-password"
                     placeholder="Enter your password"
-                    className={`w-full rounded-xl border bg-[#171615]/80 px-4 py-3.5 pr-14 text-sm text-white outline-none transition duration-300 placeholder:text-neutral-600 focus:bg-[#191816] focus:ring-2 focus:ring-orange-400/10 ${
+                    className={`w-full rounded-xl border bg-[#171615]/80 px-4 py-3.5 pe-14 text-sm text-white outline-none transition duration-300 placeholder:text-neutral-600 focus:bg-[#191816] focus:ring-2 focus:ring-orange-400/10 ${
                       errors.password
                         ? "border-red-400/70"
                         : "border-white/[0.12] focus:border-orange-400/60"
@@ -263,7 +267,7 @@ function LoginPage() {
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
                     }
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500 transition hover:text-orange-400"
+                    className="absolute end-4 top-1/2 -translate-y-1/2 text-neutral-500 transition hover:text-orange-400"
                   >
                     {showPassword ? (
                       <svg
@@ -305,7 +309,7 @@ function LoginPage() {
                 )}
               </div>
 
-              <div className="-mt-2 text-right">
+              <div className="-mt-2 text-end">
                 <Link
                   to="/forgot-password"
                   className="text-xs font-medium text-orange-400 transition hover:text-orange-300"
@@ -335,7 +339,7 @@ function LoginPage() {
               Don't have an account?
               <Link
                 to="/register"
-                className="ml-2 font-semibold text-orange-400 transition hover:text-orange-300"
+                className="ms-2 font-semibold text-orange-400 transition hover:text-orange-300"
               >
                 Create Account
               </Link>

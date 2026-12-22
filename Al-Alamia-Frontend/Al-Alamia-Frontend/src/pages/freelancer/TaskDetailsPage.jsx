@@ -747,7 +747,7 @@ function TaskDetailsPage() {
                   className="w-full resize-y rounded-xl border border-[#55585B] bg-[#303234] px-4 py-3 text-sm text-[#F3F1ED] outline-none transition placeholder:text-[#777B7D] focus:border-red-400 disabled:opacity-50"
                 />
 
-                <p className="mt-2 text-right text-xs text-[#929596]">
+                <p className="mt-2 text-end text-xs text-[#929596]">
                   {withdrawReason.length}/2000
                 </p>
               </div>

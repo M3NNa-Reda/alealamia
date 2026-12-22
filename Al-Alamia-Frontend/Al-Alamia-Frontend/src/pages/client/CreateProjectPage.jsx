@@ -264,7 +264,7 @@ function CreateProjectPage() {
                 className="w-full rounded-xl border border-white/10 bg-[#303234] px-4 py-3 text-sm text-[#F3F1ED] outline-none transition placeholder:text-[#85898B] focus:border-[#D95B53]"
               />
 
-              <p className="mt-1 text-right text-xs text-[#929596]">
+              <p className="mt-1 text-end text-xs text-[#929596]">
                 {formData.title.length}/200
               </p>
             </div>
@@ -290,7 +290,7 @@ function CreateProjectPage() {
                 className="w-full resize-y rounded-xl border border-white/10 bg-[#303234] px-4 py-3 text-sm leading-6 text-[#F3F1ED] outline-none transition placeholder:text-[#85898B] focus:border-[#D95B53]"
               />
 
-              <p className="mt-1 text-right text-xs text-[#929596]">
+              <p className="mt-1 text-end text-xs text-[#929596]">
                 {formData.description.length}/4000
               </p>
             </div>
@@ -388,7 +388,7 @@ function CreateProjectPage() {
                         type="button"
                         onClick={() => handleServiceToggle(service.id)}
                         aria-pressed={selected}
-                        className={`rounded-xl border p-5 text-left transition ${
+                        className={`rounded-xl border p-5 text-start transition ${
                           selected
                             ? "border-[#D95B53] bg-[#D95B53]/10"
                             : "border-white/10 bg-[#303234] hover:border-white/20"

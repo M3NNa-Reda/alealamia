@@ -124,7 +124,7 @@ function Services() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-orange-500 blur-[130px]"
+        className="pointer-events-none absolute -end-40 top-20 h-96 w-96 rounded-full bg-orange-500 blur-[130px]"
       />
 
       <div className="relative mx-auto max-w-7xl">
@@ -265,7 +265,7 @@ function Services() {
                       ease: "easeInOut",
                       delay: index * 0.5,
                     }}
-                    className={`pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br ${style.shape} opacity-60 blur-3xl transition duration-700 group-hover:scale-150 group-hover:opacity-100`}
+                    className={`pointer-events-none absolute -end-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br ${style.shape} opacity-60 blur-3xl transition duration-700 group-hover:scale-150 group-hover:opacity-100`}
                   />
 
                   <motion.div

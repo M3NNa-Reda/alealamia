@@ -45,7 +45,7 @@ function CallToAction() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-orange-500/20 blur-[120px]"
+          className="pointer-events-none absolute -end-32 -top-40 h-96 w-96 rounded-full bg-orange-500/20 blur-[120px]"
         />
 
         <motion.div
@@ -63,7 +63,7 @@ function CallToAction() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]"
+          className="pointer-events-none absolute -bottom-40 -start-32 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]"
         />
 
         {/* Decorative circles */}
@@ -80,7 +80,7 @@ function CallToAction() {
             repeat: Infinity,
             ease: "linear",
           }}
-          className="pointer-events-none absolute -right-16 top-10 h-64 w-64 rounded-full border border-white/[0.06] sm:h-96 sm:w-96"
+          className="pointer-events-none absolute -end-16 top-10 h-64 w-64 rounded-full border border-white/[0.06] sm:h-96 sm:w-96"
         />
 
         <motion.div
@@ -96,7 +96,7 @@ function CallToAction() {
             repeat: Infinity,
             ease: "linear",
           }}
-          className="pointer-events-none absolute -right-5 top-20 h-48 w-48 rounded-full border border-white/[0.06] sm:h-80 sm:w-80"
+          className="pointer-events-none absolute -end-5 top-20 h-48 w-48 rounded-full border border-white/[0.06] sm:h-80 sm:w-80"
         />
 
         <div className="relative z-10 mx-auto max-w-4xl text-center">

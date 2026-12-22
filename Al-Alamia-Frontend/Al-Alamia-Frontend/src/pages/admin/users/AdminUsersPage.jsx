@@ -200,7 +200,7 @@ function AdminUsersPage() {
             <div className="relative">
               <Search
                 size={18}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#888B8E]"
+                className="absolute start-3 top-1/2 -translate-y-1/2 text-[#888B8E]"
               />
               <input
                 type="text"
@@ -209,7 +209,7 @@ function AdminUsersPage() {
                   handleFilterChange(setSearch, e.target.value)
                 }
                 placeholder="Search name, email or phone..."
-                className="w-full rounded-lg border border-[#4A4D50] bg-[#303336] py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#D95B53]"
+                className="w-full rounded-lg border border-[#4A4D50] bg-[#303336] py-3 ps-10 pe-4 text-sm outline-none transition focus:border-[#D95B53]"
               />
             </div>
 
@@ -257,7 +257,7 @@ function AdminUsersPage() {
           ) : users.length ? (
             <>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[850px] text-left">
+                <table className="w-full min-w-[850px] text-start">
                   <thead className="bg-[#303336] text-xs uppercase text-[#B7B8B8]">
                     <tr>
                       <th className="px-5 py-4">User</th>

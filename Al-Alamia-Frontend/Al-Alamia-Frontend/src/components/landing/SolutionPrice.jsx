@@ -37,7 +37,7 @@ function SolutionPrice({ solution }) {
             <span className="text-neutral-400">Monthly maintenance</span>
             <strong className="text-white">{formatMoney(monthlyFee)} / month</strong>
           </div>
-          <ul className="list-disc space-y-1 pl-5 text-xs text-neutral-500">
+          <ul className="list-disc space-y-1 ps-5 text-xs text-neutral-500">
             {MAINTENANCE_INCLUDES.map((item) => (
               <li key={item}>{item}</li>
             ))}

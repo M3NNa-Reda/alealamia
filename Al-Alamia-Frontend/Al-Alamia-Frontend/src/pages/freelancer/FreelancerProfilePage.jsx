@@ -286,8 +286,8 @@ function FreelancerProfilePage() {
         </div>
 
         <section className="relative overflow-hidden rounded-3xl border border-[#45494C] bg-gradient-to-br from-[#414447] via-[#373A3D] to-[#303234] p-6 sm:p-8">
-          <div className="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#D95B53]/10 blur-3xl" />
-          <div className="absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-[#D95B53]/5 blur-3xl" />
+          <div className="absolute -end-16 -top-24 h-64 w-64 rounded-full bg-[#D95B53]/10 blur-3xl" />
+          <div className="absolute -bottom-24 start-1/3 h-48 w-48 rounded-full bg-[#D95B53]/5 blur-3xl" />
 
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
@@ -433,7 +433,7 @@ function FreelancerProfilePage() {
               ) : (
                 <span
                   className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${
-                    accountStatus?.isAvailable ? "left-8" : "left-1"
+                    accountStatus?.isAvailable ? "start-8" : "start-1"
                   }`}
                 />
               )}
@@ -496,7 +496,7 @@ function FreelancerProfilePage() {
                 <div className="flex items-center gap-3 rounded-xl border border-[#55595C]/70 bg-[#303234]/70 px-4 py-3 text-[#A8AAAB]">
                   <Mail size={18} className="shrink-0 text-[#D95B53]" />
                   <span className="break-all">{profile.email}</span>
-                  <span className="ml-auto shrink-0 text-xs text-[#777]">
+                  <span className="ms-auto shrink-0 text-xs text-[#777]">
                     Read only
                   </span>
                 </div>
@@ -552,7 +552,7 @@ function FreelancerProfilePage() {
                   className="w-full resize-y rounded-xl border border-[#55595C] bg-[#303234] px-4 py-3 leading-7 text-[#F3F1ED] outline-none transition placeholder:text-[#777] focus:border-[#D95B53] disabled:cursor-not-allowed disabled:opacity-70"
                 />
                 {isEditing && (
-                  <p className="mt-2 text-right text-xs text-[#929596]">
+                  <p className="mt-2 text-end text-xs text-[#929596]">
                     {formData.about.length}/2000 characters
                   </p>
                 )}
@@ -565,7 +565,7 @@ function FreelancerProfilePage() {
                 <div className="flex items-center gap-3 rounded-xl border border-[#55595C]/70 bg-[#303234]/70 px-4 py-3 text-[#D0D0CE]">
                   <Code2 size={19} className="text-[#D95B53]" />
                   {profile.trackName}
-                  <span className="ml-auto text-xs text-[#777]">
+                  <span className="ms-auto text-xs text-[#777]">
                     Read only
                   </span>
                 </div>
@@ -605,7 +605,7 @@ function FreelancerProfilePage() {
                       type="button"
                       disabled={!isEditing}
                       onClick={() => handleSkillToggle(skill.id)}
-                      className={`flex items-center justify-between gap-3 rounded-xl border p-4 text-left transition ${
+                      className={`flex items-center justify-between gap-3 rounded-xl border p-4 text-start transition ${
                         isSelected
                           ? "border-[#D95B53]/60 bg-[#D95B53]/10"
                           : "border-[#55595C] bg-[#303234]/70"

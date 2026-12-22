@@ -424,7 +424,7 @@ function SupportTicketsPageContent() {
                     key={ticket.id}
                     type="button"
                     onClick={() => handleOpenTicket(ticket.id)}
-                    className="flex w-full flex-col gap-4 px-6 py-5 text-left transition hover:bg-white/[0.04] sm:flex-row sm:items-center sm:justify-between"
+                    className="flex w-full flex-col gap-4 px-6 py-5 text-start transition hover:bg-white/[0.04] sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex min-w-0 items-start gap-4">
                       <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D95B53]/10 text-[#F08077]">
@@ -510,7 +510,7 @@ function SupportTicketsPageContent() {
                   className="w-full rounded-xl border border-white/10 bg-[#303234] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#777B7E] focus:border-[#D95B53]/60"
                 />
 
-                <p className="mt-1 text-right text-[11px] text-[#85898C]">
+                <p className="mt-1 text-end text-[11px] text-[#85898C]">
                   {formData.subject.length}/200
                 </p>
               </div>
@@ -558,7 +558,7 @@ function SupportTicketsPageContent() {
                   className="w-full resize-y rounded-xl border border-white/10 bg-[#303234] px-4 py-3 text-sm leading-6 text-white outline-none transition placeholder:text-[#777B7E] focus:border-[#D95B53]/60"
                 />
 
-                <p className="mt-1 text-right text-[11px] text-[#85898C]">
+                <p className="mt-1 text-end text-[11px] text-[#85898C]">
                   {formData.initialMessage.length}/4000
                 </p>
               </div>

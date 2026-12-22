@@ -623,7 +623,7 @@ function FreelancerDetailsPage() {
                 placeholder="Explain why this freelancer is being blocked..."
                 className="w-full rounded-lg border border-[#4A4D50] bg-[#303336] p-3 text-sm outline-none focus:border-[#D95B53]"
               />
-              <p className="mt-1 text-right text-xs text-[#B7B8B8]">
+              <p className="mt-1 text-end text-xs text-[#B7B8B8]">
                 {blockForm.reason.length}/1000
               </p>
             </div>

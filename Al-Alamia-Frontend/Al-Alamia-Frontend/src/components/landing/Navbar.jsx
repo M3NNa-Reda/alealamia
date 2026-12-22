@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BrandMark, Wordmark } from "../../components/brand/BrandMark.jsx";
+import { LangSwitch } from "../../i18n/index.jsx";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -55,22 +57,15 @@ function Navbar() {
           className="group flex items-center gap-3"
         >
           <motion.span
-            whileHover={
-              shouldReduceMotion
-                ? {}
-                : {
-                    rotate: 12,
-                    scale: 1.1,
-                  }
-            }
+            whileHover={shouldReduceMotion ? {} : { rotate: 12, scale: 1.1 }}
             transition={{ duration: 0.3 }}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF593D] text-xl font-bold text-white transition duration-300"
+            className="flex h-10 w-10 items-center justify-center"
           >
-            A
+            <BrandMark size={40} />
           </motion.span>
 
           <span className="text-xl font-semibold tracking-tight sm:text-2xl">
-            Al<span className="text-[#FF593D]">-</span>Alamia
+            <Wordmark />
           </span>
         </Link>
 
@@ -115,6 +110,8 @@ function Navbar() {
           transition={{ duration: 0.7, delay: 0.5 }}
           className="hidden items-center gap-5 md:flex"
         >
+          <LangSwitch className="text-neutral-300" />
+
           <Link
             to="/login"
             className="text-sm font-medium text-neutral-300 transition hover:text-white"
@@ -265,6 +262,10 @@ function Navbar() {
                 variants={navItemVariants}
                 className="my-1 border-t border-white/10"
               />
+
+              <motion.div variants={navItemVariants}>
+                <LangSwitch className="text-neutral-300" />
+              </motion.div>
 
               <motion.div variants={navItemVariants}>
                 <Link
