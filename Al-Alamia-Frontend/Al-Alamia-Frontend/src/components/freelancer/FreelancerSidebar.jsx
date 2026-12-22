@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { BrandMark, Wordmark } from "../../components/brand/BrandMark.jsx";
 import {
   LayoutDashboard,
   BriefcaseBusiness,
@@ -81,10 +82,11 @@ function FreelancerSidebar() {
   ];
 
   return (
-    <aside className="hidden min-h-[calc(100vh-80px)] w-64 shrink-0 flex-col border-r border-white/[0.08] bg-[#383B3E] px-5 py-8 md:flex">
+    <aside className="hidden min-h-[calc(100vh-80px)] w-64 shrink-0 flex-col border-e border-white/[0.08] bg-[#383B3E] px-5 py-8 md:flex">
       <div className="mb-10 border-b border-white/[0.09] px-3 pb-7">
         <h1 className="text-2xl font-black tracking-[0.12em] text-[#F3F1ED]">
-          AL-<span className="text-[#D95B53]">ALAMIA</span>
+          <BrandMark size={28} tone="color" className="me-2 inline-block align-middle" />
+          <Wordmark variant="capsAccent" accent="text-[#D95B53]" />
         </h1>
 
         <p className="mt-2 text-[10px] font-semibold tracking-[0.25em] text-[#B7B8B8]">
@@ -116,7 +118,7 @@ function FreelancerSidebar() {
               {({ isActive }) => (
                 <>
                   {isActive && (
-                    <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#D95B53]" />
+                    <span className="absolute bottom-2 start-0 top-2 w-[3px] rounded-e-full bg-[#D95B53]" />
                   )}
 
                   <Icon

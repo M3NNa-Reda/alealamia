@@ -92,14 +92,14 @@ function PasswordInput({
           onChange={onChange}
           placeholder={placeholder}
           autoComplete={autoComplete}
-          className={`${inputClass} pr-12`}
+          className={`${inputClass} pe-12`}
         />
 
         <button
           type="button"
           onClick={() => setVisible((previous) => !previous)}
           aria-label={visible ? "Hide password" : "Show password"}
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-[#A5A6A5] transition hover:text-[#D95B53]"
+          className="absolute end-4 top-1/2 -translate-y-1/2 text-[#A5A6A5] transition hover:text-[#D95B53]"
         >
           {visible ? <EyeOff size={18} /> : <Eye size={18} />}
         </button>
@@ -432,7 +432,7 @@ function ClientSettingsPage() {
         </div>
 
         <section className="relative overflow-hidden rounded-2xl border border-[#505457] bg-gradient-to-br from-[#414548] to-[#36393C] p-6 shadow-[0_15px_40px_rgba(0,0,0,0.12)] sm:p-8">
-          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#D95B53]/10 blur-[90px]" />
+          <div className="pointer-events-none absolute -end-20 -top-24 h-64 w-64 rounded-full bg-[#D95B53]/10 blur-[90px]" />
 
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-[#D95B53]/30 bg-[#D95B53]/10 text-3xl font-semibold text-[#F08077]">
@@ -559,7 +559,7 @@ function ClientSettingsPage() {
                   <div className="flex items-center gap-3 rounded-xl border border-[#4E5255] bg-[#303336] px-4 py-3 text-sm text-[#AEB0B0]">
                     <Mail size={17} className="shrink-0" />
                     <span className="truncate">{account.email}</span>
-                    <span className="ml-auto shrink-0 text-[10px] uppercase tracking-wide">
+                    <span className="ms-auto shrink-0 text-[10px] uppercase tracking-wide">
                       Read only
                     </span>
                   </div>

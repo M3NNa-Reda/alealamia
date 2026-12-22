@@ -44,13 +44,13 @@ function PasswordInput({
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          className="w-full rounded-xl border border-[#4A4D50] bg-[#303234] px-4 py-3 pr-12 text-[#F3F1ED] outline-none transition placeholder:text-[#858789] focus:border-[#D95B53]"
+          className="w-full rounded-xl border border-[#4A4D50] bg-[#303234] px-4 py-3 pe-12 text-[#F3F1ED] outline-none transition placeholder:text-[#858789] focus:border-[#D95B53]"
         />
 
         <button
           type="button"
           onClick={() => setVisible(!visible)}
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-[#B7B8B8] hover:text-white"
+          className="absolute end-4 top-1/2 -translate-y-1/2 text-[#B7B8B8] hover:text-white"
         >
           {visible ? <EyeOff size={18} /> : <Eye size={18} />}
         </button>

@@ -468,7 +468,7 @@ function AdminSupportTicketsPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[850px] text-left">
+              <table className="w-full min-w-[850px] text-start">
                 <thead className="bg-[#303336] text-sm text-[#B7B8B8]">
                   <tr>
                     <th className="px-6 py-4 font-medium">Ticket</th>
@@ -741,7 +741,7 @@ function AdminSupportTicketsPage() {
                               </div>
                             )}
 
-                            <p className="mt-2 text-right text-xs text-[#A7A9AB]">
+                            <p className="mt-2 text-end text-xs text-[#A7A9AB]">
                               {formatDate(message.sentAt)}
                             </p>
                           </div>

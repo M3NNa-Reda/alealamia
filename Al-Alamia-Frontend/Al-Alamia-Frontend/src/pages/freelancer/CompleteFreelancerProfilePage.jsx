@@ -566,7 +566,7 @@ function CompleteFreelancerProfilePage() {
                 className="w-full rounded-xl border border-[#55595C] bg-[#303234] px-4 py-3.5 text-[#F3F1ED] outline-none transition placeholder:text-[#777B7D] focus:border-[#D95B53] disabled:opacity-60"
               />
 
-              <p className="mt-2 text-right text-xs text-[#777B7D]">
+              <p className="mt-2 text-end text-xs text-[#777B7D]">
                 {formData.title.length}/200
               </p>
             </div>
@@ -587,7 +587,7 @@ function CompleteFreelancerProfilePage() {
                 className="w-full resize-y rounded-xl border border-[#55595C] bg-[#303234] px-4 py-3.5 leading-7 text-[#F3F1ED] outline-none transition placeholder:text-[#777B7D] focus:border-[#D95B53] disabled:opacity-60"
               />
 
-              <p className="mt-2 text-right text-xs text-[#777B7D]">
+              <p className="mt-2 text-end text-xs text-[#777B7D]">
                 {formData.about.length}/2000
               </p>
             </div>

@@ -153,7 +153,7 @@ function AvailableTasksPage() {
         <div className="relative">
           <Search
             size={19}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B7B8B8]"
+            className="absolute start-4 top-1/2 -translate-y-1/2 text-[#B7B8B8]"
           />
 
           <input
@@ -161,7 +161,7 @@ function AvailableTasksPage() {
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
             placeholder="Search tasks by title or description..."
-            className="w-full rounded-xl border border-[#4A4D50] bg-[#3A3D40] py-3.5 pl-12 pr-4 text-sm text-[#F3F1ED] outline-none transition placeholder:text-[#929596] focus:border-[#D95B53]"
+            className="w-full rounded-xl border border-[#4A4D50] bg-[#3A3D40] py-3.5 ps-12 pe-4 text-sm text-[#F3F1ED] outline-none transition placeholder:text-[#929596] focus:border-[#D95B53]"
           />
         </div>
 

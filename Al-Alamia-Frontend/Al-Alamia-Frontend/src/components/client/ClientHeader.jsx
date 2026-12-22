@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import { LangSwitch } from "../../i18n/index.jsx";
 import { toast } from "react-toastify";
 import { useAuth } from "../../context/useAuth";
 import {
@@ -64,7 +65,7 @@ function ClientHeader() {
           type="button"
           onClick={() => navigate("/client/profile")}
           title="View Profile"
-          className="flex items-center gap-3 rounded-xl p-1.5 text-left transition hover:bg-white/[0.06]"
+          className="flex items-center gap-3 rounded-xl p-1.5 text-start transition hover:bg-white/[0.06]"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D95B53]/30 bg-[#D95B53]/15 text-sm font-bold text-[#F08077]">
             {initials}
@@ -85,6 +86,8 @@ function ClientHeader() {
             className="hidden text-[#B7B8B8] sm:block"
           />
         </button>
+
+        <LangSwitch className="text-[#F3F1ED]" />
 
         <button
           type="button"

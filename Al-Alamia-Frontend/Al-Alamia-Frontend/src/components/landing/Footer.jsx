@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
+import { BrandMark, Wordmark } from "../../components/brand/BrandMark.jsx";
 
 function Footer() {
   const shouldReduceMotion = useReducedMotion();
@@ -51,7 +52,7 @@ function Footer() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="pointer-events-none absolute -bottom-40 right-0 h-80 w-80 rounded-full bg-orange-500/[0.07] blur-[120px]"
+        className="pointer-events-none absolute -bottom-40 end-0 h-80 w-80 rounded-full bg-orange-500/[0.07] blur-[120px]"
       />
 
       <div className="relative mx-auto max-w-7xl">
@@ -76,13 +77,13 @@ function Footer() {
                       }
                 }
                 transition={{ duration: 0.3 }}
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF593D] text-xl font-bold"
+                className="flex h-11 w-11 items-center justify-center"
               >
-                A
+                <BrandMark size={44} />
               </motion.span>
 
               <span className="text-2xl font-semibold tracking-tight">
-                Al<span className="text-[#FF593D]">-</span>Alamia
+                <Wordmark />
               </span>
             </Link>
 

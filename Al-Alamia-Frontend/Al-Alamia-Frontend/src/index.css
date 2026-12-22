@@ -1,1 +1,30 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+/* Arabic: self-hosted font (the CSP only allows fonts from our own origin) and no letter-spacing,
+   which breaks the joined Arabic letters. */
+:root[lang="ar"] body,
+:root[lang="ar"] button,
+:root[lang="ar"] input,
+:root[lang="ar"] select,
+:root[lang="ar"] textarea {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+:root[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+:root[dir="rtl"] .lucide-arrow-right,
+:root[dir="rtl"] .lucide-arrow-up-right,
+:root[dir="rtl"] .lucide-chevron-right,
+:root[dir="rtl"] .lucide-arrow-left,
+:root[dir="rtl"] .lucide-chevron-left {
+  transform: scaleX(-1);
+}
+
+:root[dir="rtl"] input[type="email"],
+:root[dir="rtl"] input[type="tel"],
+:root[dir="rtl"] input[type="url"] {
+  direction: ltr;
+  text-align: end;
+}

@@ -841,9 +841,9 @@ function ProjectDetailsPage() {
                 return (
                   <div
                     key={history.id}
-                    className="relative border-l border-white/10 pb-2 pl-6 last:border-l-transparent"
+                    className="relative border-s border-white/10 pb-2 ps-6 last:border-s-transparent"
                   >
-                    <span className="absolute -left-[7px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#D95B53] ring-4 ring-[#3A3D40]">
+                    <span className="absolute -start-[7px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#D95B53] ring-4 ring-[#3A3D40]">
                       <span className="h-1.5 w-1.5 rounded-full bg-white" />
                     </span>
 

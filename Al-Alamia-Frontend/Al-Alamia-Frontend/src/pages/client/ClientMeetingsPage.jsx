@@ -347,7 +347,7 @@ function ClientMeetingsPage() {
     <ClientLayout>
       <div className="mx-auto max-w-7xl space-y-8 pb-10">
         <div className="relative overflow-hidden rounded-3xl border border-[#4B4F52] bg-gradient-to-br from-[#3A3D40] to-[#303234] p-7 sm:p-9">
-          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#D95B53]/10 blur-3xl" />
+          <div className="absolute -end-16 -top-20 h-64 w-64 rounded-full bg-[#D95B53]/10 blur-3xl" />
 
           <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div>
@@ -460,7 +460,7 @@ function ClientMeetingsPage() {
                   <div className="relative">
                     <FolderKanban
                       size={18}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#909394]"
+                      className="absolute start-4 top-1/2 -translate-y-1/2 text-[#909394]"
                     />
 
                     <select
@@ -470,7 +470,7 @@ function ClientMeetingsPage() {
                       onChange={handleChange}
                       required
                       disabled={submitting}
-                      className="w-full appearance-none rounded-xl border border-[#55595C] bg-[#303234] py-3.5 pl-11 pr-4 text-sm text-[#F3F1ED] outline-none transition focus:border-[#D95B53] focus:ring-4 focus:ring-[#D95B53]/10 disabled:opacity-50"
+                      className="w-full appearance-none rounded-xl border border-[#55595C] bg-[#303234] py-3.5 ps-11 pe-4 text-sm text-[#F3F1ED] outline-none transition focus:border-[#D95B53] focus:ring-4 focus:ring-[#D95B53]/10 disabled:opacity-50"
                     >
                       <option value="">Choose a project</option>
 
@@ -494,7 +494,7 @@ function ClientMeetingsPage() {
                   <div className="relative">
                     <CalendarDays
                       size={18}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#909394]"
+                      className="absolute start-4 top-1/2 -translate-y-1/2 text-[#909394]"
                     />
 
                     <input
@@ -506,7 +506,7 @@ function ClientMeetingsPage() {
                       required
                       min={minimumMeetingDate}
                       disabled={submitting}
-                      className="w-full rounded-xl border border-[#55595C] bg-[#303234] py-3.5 pl-11 pr-4 text-sm text-[#F3F1ED] outline-none transition focus:border-[#D95B53] focus:ring-4 focus:ring-[#D95B53]/10 disabled:opacity-50"
+                      className="w-full rounded-xl border border-[#55595C] bg-[#303234] py-3.5 ps-11 pe-4 text-sm text-[#F3F1ED] outline-none transition focus:border-[#D95B53] focus:ring-4 focus:ring-[#D95B53]/10 disabled:opacity-50"
                     />
                   </div>
                 </div>

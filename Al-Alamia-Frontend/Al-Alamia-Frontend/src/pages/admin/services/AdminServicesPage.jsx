@@ -496,7 +496,7 @@ function AdminServicesPage() {
                   className="w-full rounded-lg border border-[#4A4D50] bg-[#272A2D] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#777B7E] focus:border-[#D95B53]"
                 />
 
-                <p className="mt-1 text-right text-xs text-[#85898C]">
+                <p className="mt-1 text-end text-xs text-[#85898C]">
                   {formData.name.length}/150
                 </p>
               </div>
@@ -521,7 +521,7 @@ function AdminServicesPage() {
                   className="w-full resize-y rounded-lg border border-[#4A4D50] bg-[#272A2D] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#777B7E] focus:border-[#D95B53]"
                 />
 
-                <p className="mt-1 text-right text-xs text-[#85898C]">
+                <p className="mt-1 text-end text-xs text-[#85898C]">
                   {formData.description.length}/2000
                 </p>
               </div>

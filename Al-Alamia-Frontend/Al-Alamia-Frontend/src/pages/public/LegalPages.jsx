@@ -9,7 +9,7 @@ function LegalFrame({ title, children }) {
       <article className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
         <h1 className="text-4xl font-semibold tracking-tight">{title}</h1>
         <p className="mt-2 text-sm text-neutral-500">Last updated {UPDATED}</p>
-        <div className="mt-10 space-y-5 leading-7 text-neutral-300 [&_a]:text-[#FF593D] [&_a]:underline [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-white [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-2">
+        <div className="mt-10 space-y-5 leading-7 text-neutral-300 [&_a]:text-[#FF593D] [&_a]:underline [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-white [&_li]:ms-5 [&_li]:list-disc [&_ul]:space-y-2">
           {children}
         </div>
       </article>

@@ -128,7 +128,7 @@ function StatCard({
   const content = (
     <div className="group relative overflow-hidden rounded-2xl border border-[#292929] bg-[#191919] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#48403E]">
       <div
-        className={`absolute -right-8 -top-8 h-24 w-24 rounded-full blur-3xl opacity-10 ${accent}`}
+        className={`absolute -end-8 -top-8 h-24 w-24 rounded-full blur-3xl opacity-10 ${accent}`}
       />
 
       <div className="relative flex items-start justify-between">

@@ -452,7 +452,7 @@ function AdminProjectDetailsPage() {
                   className="w-full resize-y rounded-lg border border-[#4A4D50] bg-[#303336] px-4 py-3 text-[#F3F1ED] outline-none focus:border-[#D95B53]"
                 />
 
-                <p className="mt-1 text-right text-xs text-[#B7B8B8]">
+                <p className="mt-1 text-end text-xs text-[#B7B8B8]">
                   {notes.length}/500
                 </p>
               </div>

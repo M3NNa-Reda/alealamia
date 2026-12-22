@@ -299,7 +299,7 @@ function AdminMeetingsPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] text-left">
+              <table className="w-full min-w-[900px] text-start">
                 <thead className="bg-[#303336] text-sm text-[#B7B8B8]">
                   <tr>
                     <th className="px-6 py-4 font-medium">
@@ -505,7 +505,7 @@ function AdminMeetingsPage() {
                         className="w-full resize-none rounded-xl border border-[#4A4D50] bg-[#303336] px-4 py-3 text-sm outline-none placeholder:text-[#777B7E] focus:border-[#D95B53]"
                       />
 
-                      <p className="mt-1 text-right text-xs text-[#777B7E]">
+                      <p className="mt-1 text-end text-xs text-[#777B7E]">
                         {(notes[selectedMeeting.id] || "").length}/1000
                       </p>
                     </div>

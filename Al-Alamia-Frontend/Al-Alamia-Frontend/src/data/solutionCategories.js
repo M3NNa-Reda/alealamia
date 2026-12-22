@@ -18,5 +18,6 @@ export const MAINTENANCE_INCLUDES = [
 
 export const formatMoney = (value, currency = "EGP") => {
   if (value === null || value === undefined) return "—";
-  return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value)} ${currency}`;
+  const unit = currency === "EGP" && document.documentElement.lang === "ar" ? "ج.م" : currency;
+  return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value)} ${unit}`;
 };

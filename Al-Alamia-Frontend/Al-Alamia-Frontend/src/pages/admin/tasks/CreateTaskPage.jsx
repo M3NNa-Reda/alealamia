@@ -334,7 +334,7 @@ function CreateTaskPage() {
                   className={inputClass}
                 />
 
-                <p className="mt-1 text-right text-xs text-[#858789]">
+                <p className="mt-1 text-end text-xs text-[#858789]">
                   {formData.title.length}/200
                 </p>
               </div>
@@ -356,7 +356,7 @@ function CreateTaskPage() {
                   className={`${inputClass} resize-y`}
                 />
 
-                <p className="mt-1 text-right text-xs text-[#858789]">
+                <p className="mt-1 text-end text-xs text-[#858789]">
                   {formData.description.length}/4000
                 </p>
               </div>

@@ -60,7 +60,7 @@ function Hero() {
               }
         }
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-40 top-20 -z-10 h-[500px] w-[500px] rounded-full bg-cyan-500/20 blur-[130px]"
+        className="pointer-events-none absolute -start-40 top-20 -z-10 h-[500px] w-[500px] rounded-full bg-cyan-500/20 blur-[130px]"
       />
 
       <motion.div
@@ -74,7 +74,7 @@ function Hero() {
               }
         }
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-40 top-10 -z-10 h-[500px] w-[500px] rounded-full bg-orange-500/20 blur-[130px]"
+        className="pointer-events-none absolute -end-40 top-10 -z-10 h-[500px] w-[500px] rounded-full bg-orange-500/20 blur-[130px]"
       />
 
       {/* Hero Content */}
@@ -142,7 +142,7 @@ function Hero() {
               to="/register"
               className="inline-block rounded-xl bg-[#FF593D] px-8 py-4 text-sm font-semibold text-white shadow-[0_0_35px_rgba(255,89,61,0.25)] transition duration-300 hover:bg-[#ff7058] hover:shadow-[0_0_45px_rgba(255,89,61,0.45)]"
             >
-              Start Your Project <span className="ml-2">↗</span>
+              Start Your Project <span className="ms-2">↗</span>
             </Link>
           </motion.div>
 
@@ -319,7 +319,7 @@ function Hero() {
           {/* Floating label */}
           <motion.div
             animate={floatingAnimation(5)}
-            className="absolute -right-3 top-10 hidden -rotate-3 rounded-xl border border-white/10 bg-[#202020] px-5 py-3 shadow-xl sm:block lg:-right-16"
+            className="absolute -end-3 top-10 hidden -rotate-3 rounded-xl border border-white/10 bg-[#202020] px-5 py-3 shadow-xl sm:block lg:-end-16"
           >
             <p className="text-xs text-slate-400">Your vision</p>
             <p className="mt-1 text-sm font-semibold text-white">
@@ -329,7 +329,7 @@ function Hero() {
 
           <motion.div
             animate={floatingAnimation(6, true)}
-            className="absolute -bottom-7 -left-3 hidden rotate-2 rounded-xl border border-white/10 bg-[#202020] px-5 py-3 shadow-xl sm:block lg:-left-16"
+            className="absolute -bottom-7 -start-3 hidden rotate-2 rounded-xl border border-white/10 bg-[#202020] px-5 py-3 shadow-xl sm:block lg:-start-16"
           >
             <p className="text-xs text-slate-400">The journey</p>
             <p className="mt-1 text-sm font-semibold text-white">

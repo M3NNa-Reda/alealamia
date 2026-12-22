@@ -1,4 +1,6 @@
 import { NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
+import { BrandMark, Wordmark } from "../components/brand/BrandMark.jsx";
+import { LangSwitch } from "../i18n/index.jsx";
 import { toast } from "react-toastify";
 import {
   Users,
@@ -124,16 +126,16 @@ function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-[#303336] text-[#F3F1ED] md:flex">
-      <aside className="flex w-full shrink-0 flex-col border-b border-[#4A4D50] bg-[#272A2D] md:min-h-screen md:w-64 md:border-b-0 md:border-r">
+      <aside className="flex w-full shrink-0 flex-col border-b border-[#4A4D50] bg-[#272A2D] md:min-h-screen md:w-64 md:border-b-0 md:border-e">
         <div className="border-b border-[#4A4D50] px-6 py-7">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D95B53]/15">
-              <ShieldCheck size={25} className="text-[#D95B53]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/90 p-1.5">
+              <BrandMark size={32} tone="dark" />
             </div>
 
             <div>
               <h1 className="text-xl font-bold tracking-wide">
-                AL-ALAMIA
+                <Wordmark variant="caps" />
               </h1>
 
               <p className="mt-1 text-xs text-[#A7A9AB]">
@@ -230,13 +232,15 @@ function AdminLayout() {
               />
             </div>
 
+            <LangSwitch className="text-[#F3F1ED]" />
+
             <button
               type="button"
               onClick={handleLogout}
               className="flex items-center gap-2 rounded-xl border border-[#D95B53]/25 bg-[#D95B53]/10 px-3 py-2.5 text-sm font-semibold text-[#F08077] transition duration-200 hover:border-[#D95B53]/40 hover:bg-[#D95B53]/20 hover:text-[#FFAAA3]"
             >
               <LogOut size={16} />
-              <span className="hidden sm:inline">Logout</span>
+              <span className="hidden xl:inline">Logout</span>
             </button>
           </div>
         </header>

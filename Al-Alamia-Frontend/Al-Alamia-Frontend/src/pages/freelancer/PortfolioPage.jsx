@@ -475,7 +475,7 @@ function PortfolioPage() {
                     className="w-full rounded-xl border border-[#55585B] bg-[#3A3D40] px-4 py-3 text-sm text-[#F3F1ED] outline-none transition placeholder:text-[#929596] focus:border-[#D95B53]"
                   />
 
-                  <p className="mt-1 text-right text-xs text-[#929596]">
+                  <p className="mt-1 text-end text-xs text-[#929596]">
                     {formData.title.length}/200
                   </p>
                 </div>
@@ -500,7 +500,7 @@ function PortfolioPage() {
                     className="w-full resize-y rounded-xl border border-[#55585B] bg-[#3A3D40] px-4 py-3 text-sm text-[#F3F1ED] outline-none transition placeholder:text-[#929596] focus:border-[#D95B53]"
                   />
 
-                  <p className="mt-1 text-right text-xs text-[#929596]">
+                  <p className="mt-1 text-end text-xs text-[#929596]">
                     {formData.description.length}/2000
                   </p>
                 </div>

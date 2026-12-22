@@ -85,7 +85,7 @@ function HowItWorks() {
       className="relative overflow-hidden bg-[#080808] px-5 py-28 text-white sm:px-8 lg:px-16"
     >
       <motion.div
-        className="pointer-events-none absolute -left-48 top-1/3 h-96 w-96 rounded-full bg-orange-500/[0.07] blur-[130px]"
+        className="pointer-events-none absolute -start-48 top-1/3 h-96 w-96 rounded-full bg-orange-500/[0.07] blur-[130px]"
         animate={
           shouldReduceMotion
             ? {}
@@ -144,7 +144,7 @@ function HowItWorks() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.6 }}
             transition={{ delay: 0.3 }}
-            className="max-w-md text-sm leading-8 text-neutral-400 lg:ml-auto"
+            className="max-w-md text-sm leading-8 text-neutral-400 lg:ms-auto"
           >
             Every successful project needs a clear journey.
             Al-Alamia brings the important steps together,
@@ -156,7 +156,7 @@ function HowItWorks() {
         {/* Journey */}
         <div className="relative">
           {/* Connecting line */}
-          <div className="absolute bottom-12 left-[19px] top-10 w-px bg-gradient-to-b from-orange-400 via-cyan-400 via-violet-400 to-emerald-400 opacity-20 md:left-1/2 md:-translate-x-1/2" />
+          <div className="absolute bottom-12 start-[19px] top-10 w-px bg-gradient-to-b from-orange-400 via-cyan-400 via-violet-400 to-emerald-400 opacity-20 md:left-1/2 md:-translate-x-1/2" />
 
           <motion.div
             initial={{ scaleY: 0 }}
@@ -167,7 +167,7 @@ function HowItWorks() {
               ease: [0.22, 1, 0.36, 1],
             }}
             style={{ transformOrigin: "top" }}
-            className="absolute bottom-12 left-[19px] top-10 w-px bg-gradient-to-b from-orange-400 via-cyan-400 via-violet-400 to-emerald-400 md:left-1/2 md:-translate-x-1/2"
+            className="absolute bottom-12 start-[19px] top-10 w-px bg-gradient-to-b from-orange-400 via-cyan-400 via-violet-400 to-emerald-400 md:left-1/2 md:-translate-x-1/2"
           />
 
           <div className="space-y-16 md:space-y-24">
@@ -184,8 +184,8 @@ function HowItWorks() {
               >
                 {/* Step Information */}
                 <div
-                  className={`pl-14 md:pl-0 ${
-                    index % 2 === 1 ? "md:text-right" : ""
+                  className={`ps-14 md:ps-0 ${
+                    index % 2 === 1 ? "md:text-end" : ""
                   }`}
                 >
                   <motion.p
@@ -204,7 +204,7 @@ function HowItWorks() {
 
                   <p
                     className={`mt-5 max-w-md text-sm leading-8 text-neutral-400 ${
-                      index % 2 === 1 ? "md:ml-auto" : ""
+                      index % 2 === 1 ? "md:ms-auto" : ""
                     }`}
                   >
                     {step.description}
@@ -222,7 +222,7 @@ function HowItWorks() {
                     damping: 12,
                     delay: 0.25,
                   }}
-                  className="absolute left-[19px] top-0 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/15 bg-[#111111] md:left-1/2"
+                  className="absolute start-[19px] top-0 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/15 bg-[#111111] md:left-1/2"
                 >
                   <motion.span
                     animate={
@@ -244,7 +244,7 @@ function HowItWorks() {
 
                 {/* Visual Number */}
                 <div
-                  className={`flex min-h-36 items-center pl-14 md:pl-0 ${
+                  className={`flex min-h-36 items-center ps-14 md:ps-0 ${
                     index % 2 === 1 ? "md:justify-start" : "md:justify-end"
                   }`}
                 >
@@ -293,7 +293,7 @@ function HowItWorks() {
                         ease: "easeInOut",
                         delay: index * 0.4,
                       }}
-                      className={`absolute -right-10 -top-16 h-40 w-40 rounded-full opacity-10 blur-3xl ${step.dot}`}
+                      className={`absolute -end-10 -top-16 h-40 w-40 rounded-full opacity-10 blur-3xl ${step.dot}`}
                     />
 
                     <motion.span
@@ -311,7 +311,7 @@ function HowItWorks() {
                       {step.number}
                     </motion.span>
 
-                    <div className="relative max-w-36 text-right">
+                    <div className="relative max-w-36 text-end">
                       <p className="text-xs leading-6 text-neutral-400">
                         {step.detail}
                       </p>
